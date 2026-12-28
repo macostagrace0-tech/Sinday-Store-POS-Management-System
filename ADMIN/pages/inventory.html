@@ -1,0 +1,463 @@
+﻿
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Sinday Store - Inventory</title>
+
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    >
+
+    <link rel="stylesheet" href="../css/inventory.css?v=20261125-responsive-overview">
+    <link rel="stylesheet" href="../css/responsive.css">
+    <link rel="stylesheet" href="../../typography.css">
+</head>
+
+<body>
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <div class="brand">
+            <img src="../images/logo%20(1).png" alt="Sinday Store logo">
+            <span class="brand-name">
+                SINDAY STORE
+                <small>POS Management System</small>
+            </span>
+        </div>
+
+        <nav class="sidebar-nav">
+
+            <a href="dashboard.html" class="nav-item">
+                <i class="fa-solid fa-house"></i>
+                <span>Dashboard</span>
+            </a>
+
+            <a href="inventory.html" class="nav-item active">
+                <i class="fa-solid fa-box-open"></i>
+                <span>Inventory</span>
+            </a>
+
+            <a href="POS.html" class="nav-item">
+                <i class="fa-solid fa-coins"></i>
+                <span>Point of Sales</span>
+            </a>
+
+            <a href="sales.html" class="nav-item">
+                <i class="fa-solid fa-chart-column"></i>
+                <span>Sales</span>
+            </a>
+
+            <a href="earnings.html" class="nav-item">
+                <i class="fa-solid fa-sack-dollar"></i>
+                <span>Earnings</span>
+            </a>
+
+            <a href="reports.html" class="nav-item">
+                <i class="fa-solid fa-file-invoice"></i>
+                <span>Reports</span>
+            </a>
+
+            <a href="backup_restore.php" class="nav-item">
+                <i class="fa-solid fa-database" aria-hidden="true"></i>
+                <span>Backup &amp; Restore</span>
+            </a>
+
+        </nav>
+
+        <div class="profile">
+            <span class="profile-mark" aria-hidden="true">
+                <i class="fa-solid fa-user"></i>
+            </span>
+
+            <div class="profile-information">
+                <div class="profile-name">My Profile</div>
+                <div class="profile-role">Admin</div>
+            </div>
+        </div>
+
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main">
+
+        <!-- HEADER -->
+        <header class="topbar">
+
+            <h1>Inventory</h1>
+
+            <div class="inventory-header-actions">
+            <button class="stock-action-button" id="stockInButton" type="button" hidden>Stock In</button>
+            <button class="stock-action-button stock-history-button" id="stockHistoryButton" type="button" hidden>Stock History</button>
+            <button
+                class="add-product-button"
+                id="addProductButton"
+                type="button"
+                data-add-product
+            >
+                <span>+</span>
+                Add Product
+            </button>
+            </div>
+
+        </header>
+
+        <!-- CONTENT -->
+        <div class="content">
+
+            <!-- INVENTORY OVERVIEW -->
+            <section class="inventory-overview" aria-label="Inventory overview">
+
+                <article class="inventory-stat">
+                    <span class="inventory-stat-icon">
+                        <i class="fa-solid fa-boxes-stacked" aria-hidden="true"></i>
+                    </span>
+
+                    <div>
+                        <p>Total products</p>
+                        <strong id="totalProductsCount">0</strong>
+                        <small id="totalCategoriesNote">Across 0 categories</small>
+                    </div>
+                </article>
+
+                <article class="inventory-stat">
+                    <span class="inventory-stat-icon">
+                        <i class="fa-solid fa-coins" aria-hidden="true"></i>
+                    </span>
+
+                    <div>
+                        <p>Projected total sales</p>
+                        <strong id="inventoryValue">₱0.00</strong>
+                        <small>If all active stock sells</small>
+                    </div>
+                </article>
+
+                <article class="inventory-stat">
+                    <span class="inventory-stat-icon inventory-alert-icon">
+                        <i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i>
+                    </span>
+
+                    <div>
+                        <p>Low stock</p>
+                        <strong id="lowStockCount">0</strong>
+                        <small>Products to replenish</small>
+                    </div>
+                </article>
+
+                <article class="inventory-stat">
+                    <span class="inventory-stat-icon">
+                        <i class="fa-solid fa-layer-group" aria-hidden="true"></i>
+                    </span>
+
+                    <div>
+                        <p>Categories</p>
+                        <strong id="inventoryCategoryCount">0</strong>
+                        <small>In this inventory</small>
+                    </div>
+                </article>
+
+            </section>
+
+            <!-- SEARCH AND CATEGORY -->
+            <form class="search-section" id="inventoryFilters">
+
+                <div class="search-box">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+
+                    <input
+                        id="inventorySearch"
+                        type="text"
+                        placeholder="Search products by name or category"
+                        aria-label="Search products"
+                    >
+                </div>
+
+                <select
+                    class="category-box"
+                    id="inventoryCategory"
+                    aria-label="Filter by category"
+                >
+                    <option value="">All Categories</option>
+                </select>
+
+                <span class="inventory-result-count" id="inventoryResultCount">
+                    0 products
+                </span>
+
+            </form>
+
+            <!-- INVENTORY LIST -->
+            <section class="inventory-table">
+
+                <div class="inventory-list-heading">
+
+                    <div>
+                        <h2>Product inventory</h2>
+                        <p>Projected stock cost, sales, and profit use current quantity and prices.</p>
+                    </div>
+
+                    <span class="inventory-updated">
+                        <i class="fa-regular fa-clock" aria-hidden="true"></i>
+                        Updated today
+                    </span>
+
+                </div>
+
+                <div class="inventory-scroll" tabindex="0" aria-label="Scrollable product inventory">
+                    <!-- PRODUCT HEADINGS -->
+                    <div class="inventory-header">
+
+                    <div class="header-product">Product Name</div>
+
+                    <div>Category</div>
+
+                    <div>Selling Price</div>
+
+                    <div>Cost Price</div>
+
+                    <div class="stock-heading">
+                        Current<br>Stock
+                    </div>
+
+                    <div>Total Cost</div>
+
+                    <div>Total Sales</div>
+
+                    <div>Potential Profit</div>
+
+                    <div>Status</div>
+
+                    <div></div>
+
+                    </div>
+
+                    <!-- PRODUCTS LOADED FROM MYSQL -->
+                    <div class="inventory-products" id="inventoryProducts"></div>
+
+                    <!-- EMPTY MESSAGE -->
+                    <p class="inventory-empty" id="inventoryEmpty" hidden>
+                        No products match these filters.
+                    </p>
+                </div>
+
+            </section>
+
+            <!-- DELETED PRODUCTS -->
+            <section class="deleted-products-panel" aria-labelledby="deletedProductsHeading">
+                <div class="deleted-products-heading">
+                    <div>
+                        <h2 id="deletedProductsHeading">Deleted products</h2>
+                        <p>Restore a product to make it available in the user inventory and POS.</p>
+                    </div>
+                    <span class="deleted-products-count" id="deletedProductsCount">0 deleted</span>
+                </div>
+
+                <div class="deleted-products-list" id="deletedProductsList"></div>
+                <p class="deleted-products-empty" id="deletedProductsEmpty">No deleted products.</p>
+            </section>
+
+            <!-- ADD / EDIT PRODUCT DIALOG -->
+            <dialog
+                class="edit-product-dialog"
+                id="editProductDialog"
+                aria-labelledby="editProductTitle"
+            >
+
+                <form id="editProductForm">
+
+                    <div class="dialog-heading">
+
+                        <div>
+                            <h2 id="editProductTitle">Add product</h2>
+
+                            <p id="productDialogDescription">
+                                Enter the product details and starting stock.
+                            </p>
+                        </div>
+
+                        <button
+                            class="dialog-close"
+                            type="button"
+                            aria-label="Close dialog"
+                            data-close-dialog
+                        >
+                            &times;
+                        </button>
+
+                    </div>
+
+                    <label for="editProductName">Product name</label>
+
+                    <input
+                        id="editProductName"
+                        name="productName"
+                        type="text"
+                        required
+                        maxlength="80"
+                    >
+
+                    <label for="editProductImage">Product image</label>
+
+                    <input
+                       id="editProductImage"
+                       name="productImage"
+                       type="file"
+                       accept="image/jpeg, image/png, image/webp"
+                    >
+                    <small class="image-upload-note">
+                      Accepted formats: JPG, PNG, WEBP. Maximum size: 2 MB.
+                    </small>
+
+                    <div id="productImagePreview" class="product-image-preview" hidden>
+                        <img id="previewImage" src="" alt="Product image preview">
+                    </div>
+
+                    <label for="editProductCategory">Category</label>
+
+                    <select
+                        id="editProductCategory"
+                        name="category"
+                        required
+                    ></select>
+
+                    <div class="dialog-number-fields">
+
+                        <div>
+                            <label for="editProductPrice">Price (₱)</label>
+
+                            <input
+                                id="editProductPrice"
+                                name="price"
+                                type="number"
+                                min="0.01"
+                                step="0.01"
+                                required
+                            >
+                        </div>
+
+                        <div>
+                            <label for="editProductCostPrice">Cost price (₱)</label>
+
+                            <input
+                                id="editProductCostPrice"
+                                name="costPrice"
+                                type="number"
+                                min="0"
+                                step="0.01"
+                                required
+                            >
+                        </div>
+
+                        <div>
+                            <label for="editProductStock">Stock quantity</label>
+
+                            <input
+                                id="editProductStock"
+                                name="stock"
+                                type="number"
+                                min="0"
+                                step="1"
+                                required
+                            >
+                        </div>
+
+                    </div>
+
+                    <label for="editProductUnit">Stock unit</label>
+
+                    <select id="editProductUnit" name="unit" required>
+                        <option value="pcs">pcs</option>
+                        <option value="packs">packs</option>
+                        <option value="cases">cases</option>
+                        <option value="bottles">bottles</option>
+                        <option value="cans">cans</option>
+                        <option value="boxes">boxes</option>
+                        <option value="kg">kg</option>
+                        <option value="liters">liters</option>
+                    </select>
+
+                    <div class="dialog-actions">
+
+                        <button
+                            class="dialog-cancel"
+                            type="button"
+                            data-close-dialog
+                        >
+                            Cancel
+                        </button>
+
+                        <button
+                            class="dialog-save"
+                            id="productSubmitButton"
+                            type="submit"
+                        >
+                            Add product
+                        </button>
+
+                    </div>
+
+                </form>
+
+            </dialog>
+
+            <dialog class="edit-product-dialog stock-in-dialog" id="stockInDialog" aria-labelledby="stockInTitle">
+                <form id="stockInForm">
+                    <div class="dialog-heading"><div><h2 id="stockInTitle">Manual stock-in</h2><p>Record a stock increase for an existing product.</p></div><button class="dialog-close" type="button" data-stock-close aria-label="Close">&times;</button></div>
+                    <label for="stockProduct">Product</label><select id="stockProduct" name="product_id" required><option value="">Select product</option></select>
+                    <div class="stock-current-line">Current stock: <strong id="stockCurrent">—</strong></div>
+                    <div class="dialog-number-fields"><div><label for="stockQuantity">Quantity to add</label><input id="stockQuantity" name="quantity" type="number" min="0.01" step="0.01" required></div><div><label for="stockUnitCost">Cost price per unit (₱)</label><input id="stockUnitCost" name="unit_cost" type="number" min="0" step="0.01" required></div></div>
+                    <div class="stock-calculation"><span>Total cost <strong id="stockTotalCost">₱0.00</strong></span><span>New stock <strong id="stockNewStock">—</strong></span></div>
+                    <div class="dialog-number-fields"><div><label for="stockSupplier">Supplier name (optional)</label><input id="stockSupplier" name="supplier_name" type="text" maxlength="120"></div><div><label for="stockContactPerson">Contact person (optional)</label><input id="stockContactPerson" name="contact_person" type="text" maxlength="120"></div></div>
+                    <div class="dialog-number-fields"><div><label for="stockContactNumber">Contact number (optional)</label><input id="stockContactNumber" name="contact_number" type="text" maxlength="40"></div><div><label for="stockPurchaseDate">Purchase date</label><input id="stockPurchaseDate" name="purchase_date" type="date" required></div></div>
+                    <label for="stockReference">Reference number (optional)</label><input id="stockReference" name="reference_number" type="text" maxlength="100">
+                    <label for="stockNotes">Notes (optional)</label><textarea id="stockNotes" name="notes" maxlength="1000" rows="3"></textarea>
+                    <div class="dialog-actions"><button class="dialog-cancel" type="button" data-stock-close>Cancel</button><button class="dialog-save" id="stockInSubmit" type="submit">Save stock-in</button></div>
+                </form>
+            </dialog>
+
+            <dialog class="edit-product-dialog stock-history-dialog" id="stockHistoryDialog" aria-labelledby="stockHistoryTitle">
+                <div class="stock-history-titlebar">
+                    <div class="stock-history-title-icon" aria-hidden="true"><i class="fa-solid fa-clock-rotate-left"></i></div>
+                    <div class="stock-history-title-copy"><span class="stock-history-eyebrow">INVENTORY ACTIVITY</span><h2 id="stockHistoryTitle">Stock history</h2><p>Review stock changes, costs, and supplier references.</p></div>
+                    <button class="dialog-close" type="button" data-history-close aria-label="Close stock history">&times;</button>
+                </div>
+                <section class="history-filter-panel" aria-label="Stock history filters">
+                    <div class="history-filter-heading"><div><strong>Filter records</strong><span>Choose a product, date range, or movement type.</span></div><span class="history-record-count" id="historyRecordCount">— records</span></div>
+                    <div class="history-filters">
+                        <label class="history-filter-field history-product-filter"><span>Product</span><select id="historyProduct"><option value="">All products</option></select></label>
+                        <label class="history-filter-field"><span>From date</span><input id="historyFrom" type="date"></label>
+                        <label class="history-filter-field"><span>To date</span><input id="historyTo" type="date"></label>
+                        <label class="history-filter-field"><span>Movement</span><select id="historyMovement"><option value="">All movements</option><option value="stock_in">Stock in</option><option value="stock_out">Stock out</option><option value="adjustment">Adjustment</option></select></label>
+                        <div class="history-filter-actions"><button class="history-reset-button" id="historyReset" type="button">Reset</button><button class="stock-action-button history-search-button" id="historySearch" type="button"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i> Apply filters</button></div>
+                    </div>
+                </section>
+                <div class="history-table-heading"><div><h3>Movement log</h3><span>Most recent activity appears first.</span></div><i class="fa-solid fa-arrow-down-wide-short" aria-hidden="true"></i></div>
+                <div class="history-table-wrap"><table class="stock-history-table"><thead><tr><th>Date and time</th><th>Product</th><th>Movement</th><th>Quantity</th><th>Previous stock</th><th>New stock</th><th>Unit cost</th><th>Total cost</th><th>Supplier</th><th>Contact person</th><th>Contact number</th><th>Reference</th><th>Recorded by</th></tr></thead><tbody id="stockHistoryRows"></tbody></table></div>
+                <p id="stockHistoryEmpty" class="history-empty" hidden><i class="fa-regular fa-folder-open" aria-hidden="true"></i><strong>No stock movements found</strong><span>Try changing or clearing the filters.</span></p>
+            </dialog>
+
+            <!-- FEEDBACK MESSAGE -->
+            <p
+                class="inventory-feedback"
+                id="inventoryFeedback"
+                role="status"
+                aria-live="polite"
+                hidden
+            ></p>
+
+        </div>
+
+    </main>
+
+    <!-- JAVASCRIPT -->
+    <script src="../js/inventory.js?v=20261227-fastapi-inventory"></script>
+    <script src="../js/inventory-stock.js?v=20261123"></script>
+    <script src="../js/auth.js"></script>
+</body>
+</html>
+

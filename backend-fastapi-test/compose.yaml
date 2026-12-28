@@ -1,0 +1,51 @@
+
+services:
+  db:
+    image: mariadb:10.4
+    container_name: sinday-store-test-db
+    restart: unless-stopped
+    environment:
+      MARIADB_DATABASE: sinday_store_pos_test
+      MARIADB_USER: sinday_fastapi_test
+      MARIADB_PASSWORD: ${DB_PASSWORD:?Set DB_PASSWORD in the private Docker environment file}
+      MARIADB_ROOT_PASSWORD: ${DB_ROOT_PASSWORD:?Set DB_ROOT_PASSWORD in the private Docker environment file}
+    ports:
+      - "127.0.0.1:3307:3306"
+    volumes:
+      - sinday_test_db_data:/var/lib/mysql
+      - "C:/xampp/private/sinday-docker/sinday_store_pos_test.sql:/docker-entrypoint-initdb.d/01-sinday-store-test.sql:ro"
+      - "./migrations/20261228_jwt_refresh_sessions.sql:/docker-entrypoint-initdb.d/02-jwt-refresh-sessions.sql:ro"
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 30s
+
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: sinday-store-test-api
+    restart: unless-stopped
+    environment:
+      DB_HOST: db
+      DB_PORT: 3306
+      DB_NAME: sinday_store_pos_test
+      DB_USER: sinday_fastapi_test
+      DB_PASSWORD: ${DB_PASSWORD:?Set DB_PASSWORD in the private Docker environment file}
+      JWT_SECRET_KEY: ${JWT_SECRET_KEY:?Set JWT_SECRET_KEY in the private Docker environment file}
+      JWT_ISSUER: sinday-store-ite315
+      JWT_AUDIENCE: sinday-store-api
+      JWT_ACCESS_TOKEN_MINUTES: "15"
+      JWT_REFRESH_TOKEN_DAYS: "14"
+    ports:
+      - "127.0.0.1:8012:8000"
+    volumes:
+      - "./uploads:/app/uploads"
+    depends_on:
+      db:
+        condition: service_healthy
+
+volumes:
+  sinday_test_db_data:

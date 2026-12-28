@@ -1,0 +1,15 @@
+.env
+.venv/
+__pycache__/
+.pytest_cache/
+
+# Docker and private files
+.env.*
+!.env.example
+*.sql
+mariadb-data/
+uploads/
+
+
+# Allow the JWT refresh session migration
+!migrations/20261228_jwt_refresh_sessions.sql

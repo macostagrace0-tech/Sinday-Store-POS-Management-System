@@ -1,0 +1,836 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sales History — Sinday Store</title>
+
+    <link rel="stylesheet" href="../css/dashboard.css">
+    <link rel="stylesheet" href="../css/responsive.css">
+    <link rel="stylesheet" href="../css/sales.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link rel="stylesheet" href="../../typography.css">
+</head>
+
+<body>
+
+    <aside class="sidebar">
+        <a class="brand" href="dashboard.html" aria-label="Sinday Store dashboard">
+            <img src="../img/logo (1).png" alt="Sinday Store logo">
+            <span>
+                SINDAY STORE
+                <small>POS Management System</small>
+            </span>
+        </a>
+
+        <nav class="sidebar-nav" aria-label="Main navigation">
+            <a class="nav-item" href="dashboard.html">
+                <i class="fa-solid fa-house"></i>
+                <span>Dashboard</span>
+            </a>
+
+            <a class="nav-item" href="inventory.html">
+                <i class="fa-solid fa-box-open"></i>
+                <span>Inventory</span>
+            </a>
+
+            <a class="nav-item" href="pos.html">
+                <i class="fa-solid fa-cash-register"></i>
+                <span>Point of Sales</span>
+            </a>
+
+            <a class="nav-item active" href="saleshistory.html" aria-current="page">
+                <i class="fa-solid fa-chart-column"></i>
+                <span>Sales History</span>
+            </a>
+
+            <a class="nav-item" href="notification.html">
+                <i class="fa-regular fa-bell"></i>
+                <span>Notifications</span>
+            </a>
+        </nav>
+
+        <div class="profile">
+            <span class="profile-mark">
+                <i class="fa-solid fa-user"></i>
+            </span>
+
+            <span class="profile-information">
+                <strong>My Profile</strong>
+                <small>User</small>
+            </span>
+        </div>
+    </aside>
+
+    <main class="main">
+
+        <header class="topbar">
+            <div>
+                <h1>Sales History</h1>
+                <p>Review recorded transactions</p>
+            </div>
+
+            <div class="header-date">
+                <i class="fa-regular fa-calendar"></i>
+                <span data-today></span>
+            </div>
+        </header>
+
+        <div class="content">
+
+            <section class="page-intro">
+                <div>
+                    <h2>Transactions</h2>
+                    <p>Search sales or narrow the history by date.</p>
+                </div>
+            </section>
+
+            <form class="page-toolbar" id="salesFilters">
+
+                <div class="field">
+                    <label for="dateFrom">From</label>
+                    <input id="dateFrom" type="date">
+                </div>
+
+                <div class="field">
+                    <label for="dateTo">To</label>
+                    <input id="dateTo" type="date">
+                </div>
+
+                <div class="field">
+                    <label for="salesSearch">Search</label>
+                    <input
+                        id="salesSearch"
+                        type="search"
+                        placeholder="Transaction or product"
+                    >
+                </div>
+
+                <button class="button" type="submit">
+                    <i class="fa-solid fa-filter"></i>
+                    Apply filters
+                </button>
+
+                <button class="button secondary" id="clearFilters" type="button">
+                    Clear
+                </button>
+
+            </form>
+
+            <section class="data-panel">
+
+                <div class="data-panel-heading">
+                    <h2>Transaction list</h2>
+                    <span class="result-count" id="salesCount">0 transactions</span>
+                </div>
+
+                <div class="table-scroll">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Date</th>
+                                <th>Transaction ID</th>
+                                <th>Items</th>
+                                <th>Total</th>
+                                <th>Status</th>
+                                <th>
+                                    <span class="visually-hidden">Actions</span>
+                                </th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="salesTableBody"></tbody>
+                    </table>
+                </div>
+
+                <p class="empty-state" id="salesEmpty">
+                    Loading transactions...
+                </p>
+
+            </section>
+
+        </div>
+    </main>
+
+    <!-- Receipt Dialog -->
+    <dialog class="receipt-dialog" id="receiptDialog" aria-labelledby="receiptTitle">
+
+        <article class="receipt">
+
+            <header class="receipt-brand">
+                <img
+                    class="receipt-logo"
+                    src="../img/logo%20(1).png"
+                    alt="Sinday Store logo"
+                >
+
+                <strong>SINDAY STORE</strong>
+                <span>POS Management System</span>
+
+                <h2 id="receiptTitle">Sales Receipt</h2>
+            </header>
+
+            <div class="receipt-meta">
+                <p>
+                    <span>Date</span>
+                    <strong id="receiptDate"></strong>
+                </p>
+
+                <p>
+                    <span>Cashier</span>
+                    <strong id="receiptCashier"></strong>
+                </p>
+
+                <p>
+                    <span>Transaction</span>
+                    <strong id="receiptTransactionId"></strong>
+                </p>
+            </div>
+
+            <div class="receipt-lines">
+                <table class="receipt-table">
+                    <thead>
+                        <tr>
+                            <th>Item</th>
+                            <th>Qty</th>
+                            <th>Price</th>
+                            <th>Total</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="receiptItems"></tbody>
+                </table>
+            </div>
+
+            <div class="receipt-summary">
+
+                <p>
+                    <span>Subtotal</span>
+                    <strong id="receiptSubtotal"></strong>
+                </p>
+
+                <p>
+                    <span>Discount</span>
+                    <strong id="receiptDiscount"></strong>
+                </p>
+
+                <p class="receipt-total">
+                    <span>Total</span>
+                    <strong id="receiptTotal"></strong>
+                </p>
+
+                <p id="receiptPaymentRow" hidden>
+                    <span>Payment</span>
+                    <strong id="receiptPayment"></strong>
+                </p>
+
+                <p id="receiptTenderedRow" hidden>
+                    <span>Cash</span>
+                    <strong id="receiptTendered"></strong>
+                </p>
+
+                <p id="receiptChangeRow" hidden>
+                    <span>Change</span>
+                    <strong id="receiptChange"></strong>
+                </p>
+
+            </div>
+
+            <p class="receipt-thanks">
+                Thank you for shopping at<br>
+                Sinday Store!
+            </p>
+
+            <footer class="receipt-actions">
+                <button class="button secondary" id="closeReceipt" type="button">
+                    Close
+                </button>
+
+                <button class="button" id="printReceipt" type="button">
+                    <i class="fa-solid fa-print"></i>
+                    Print
+                </button>
+            </footer>
+
+        </article>
+    </dialog>
+
+    <script src="../js/user-store.js"></script>
+
+    <script>
+        (() => {
+
+            const store = window.SindayUserStore;
+
+            const body = document.getElementById('salesTableBody');
+            const from = document.getElementById('dateFrom');
+            const to = document.getElementById('dateTo');
+            const search = document.getElementById('salesSearch');
+            const empty = document.getElementById('salesEmpty');
+            const receiptDialog = document.getElementById('receiptDialog');
+
+            let transactions = [];
+
+            const localDateKey = (date) => {
+                return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`;
+            };
+
+            document.querySelector('[data-today]').textContent =
+                new Intl.DateTimeFormat('en-PH', {
+                    weekday: 'short',
+                    year: 'numeric',
+                    month: 'short',
+                    day: 'numeric'
+                }).format(new Date());
+
+            function setOptionalReceiptRow(rowId, valueId, value) {
+
+                const row = document.getElementById(rowId);
+
+                const hasValue =
+                    value !== undefined &&
+                    value !== null &&
+                    value !== '';
+
+                row.hidden = !hasValue;
+
+                if (hasValue) {
+                    document.getElementById(valueId).textContent = value;
+                }
+            }
+
+            function showReceipt(transaction) {
+
+                const date = new Date(
+                    String(transaction.date).replace(' ', 'T')
+                );
+
+                const items = transaction.items.map((item) => ({
+                    name: String(item.name || 'Product'),
+                    quantity: Number(item.quantity) || 0,
+                    price: Number(item.price) || 0,
+                    total: Number.isFinite(Number(item.subtotal))
+                        ? Number(item.subtotal)
+                        : (Number(item.quantity) || 0) * (Number(item.price) || 0)
+                }));
+
+                const itemSubtotal = items.reduce(
+                    (sum, item) => sum + item.total,
+                    0
+                );
+
+                const subtotal = Number.isFinite(Number(transaction.subtotal))
+                    ? Number(transaction.subtotal)
+                    : itemSubtotal;
+
+                const discount = Number(transaction.discount) || 0;
+
+                const total = Number.isFinite(Number(transaction.total))
+                    ? Number(transaction.total)
+                    : Math.max(0, subtotal - discount);
+
+                const formatDateTime = new Intl.DateTimeFormat('en-PH', {
+                    year: 'numeric',
+                    month: 'short',
+                    day: 'numeric',
+                    hour: 'numeric',
+                    minute: '2-digit'
+                });
+
+                document.getElementById('receiptDate').textContent =
+                    formatDateTime.format(date);
+
+                document.getElementById('receiptCashier').textContent =
+                    transaction.cashier || 'User';
+
+                document.getElementById('receiptTransactionId').textContent =
+                    transaction.id;
+
+                document.getElementById('receiptSubtotal').textContent =
+                    store.formatCurrency(subtotal);
+
+                document.getElementById('receiptDiscount').textContent =
+                    store.formatCurrency(discount);
+
+                document.getElementById('receiptTotal').textContent =
+                    store.formatCurrency(total);
+
+                const receiptItems = document.getElementById('receiptItems');
+
+                receiptItems.replaceChildren();
+
+                items.forEach((item) => {
+
+                    const row = document.createElement('tr');
+
+                    [
+                        item.name,
+                        String(item.quantity),
+                        store.formatCurrency(item.price),
+                        store.formatCurrency(item.total)
+                    ].forEach((value) => {
+
+                        const cell = document.createElement('td');
+
+                        cell.textContent = value;
+
+                        row.append(cell);
+                    });
+
+                    receiptItems.append(row);
+                });
+
+                setOptionalReceiptRow(
+                    'receiptPaymentRow',
+                    'receiptPayment',
+                    transaction.paymentMethod
+                );
+
+                setOptionalReceiptRow(
+                    'receiptTenderedRow',
+                    'receiptTendered',
+                    transaction.amountReceived !== undefined
+                        ? store.formatCurrency(transaction.amountReceived)
+                        : null
+                );
+
+                setOptionalReceiptRow(
+                    'receiptChangeRow',
+                    'receiptChange',
+                    transaction.change !== undefined
+                        ? store.formatCurrency(transaction.change)
+                        : null
+                );
+
+                receiptDialog.showModal();
+            }
+
+            function closeTransactionMenus() {
+
+                body.querySelectorAll('[data-menu-toggle]').forEach((button) => {
+                    button.setAttribute('aria-expanded', 'false');
+                });
+
+                body.querySelectorAll('.transaction-menu-panel').forEach((panel) => {
+                    panel.hidden = true;
+                });
+            }
+
+            function positionTransactionMenu(button, panel) {
+
+                const buttonRect = button.getBoundingClientRect();
+                const panelRect = panel.getBoundingClientRect();
+
+                const margin = 8;
+
+                const left = Math.max(
+                    margin,
+                    Math.min(
+                        buttonRect.right - panelRect.width,
+                        window.innerWidth - panelRect.width - margin
+                    )
+                );
+
+                const below = buttonRect.bottom + 4;
+
+                const top =
+                    below + panelRect.height <= window.innerHeight - margin
+                        ? below
+                        : Math.max(
+                            margin,
+                            buttonRect.top - panelRect.height - 4
+                        );
+
+                panel.style.left = `${left}px`;
+                panel.style.top = `${top}px`;
+            }
+
+            function render() {
+
+                const query = search.value.trim().toLowerCase();
+
+                const filtered = transactions.filter((transaction) => {
+
+                    const date = new Date(
+                        String(transaction.date).replace(' ', 'T')
+                    );
+
+                    const day = localDateKey(date);
+
+                    const searchable = `
+                        ${transaction.id}
+                        ${transaction.cashier || ''}
+                        ${transaction.items.map((item) => item.name).join(' ')}
+                    `.toLowerCase();
+
+                    return (
+                        (!from.value || day >= from.value) &&
+                        (!to.value || day <= to.value) &&
+                        (!query || searchable.includes(query))
+                    );
+                });
+
+                body.replaceChildren();
+
+                filtered.forEach((transaction) => {
+
+                    const row = document.createElement('tr');
+
+                    const date = new Date(
+                        String(transaction.date).replace(' ', 'T')
+                    );
+
+                    const itemCount = transaction.items.reduce(
+                        (sum, item) => sum + Number(item.quantity || 0),
+                        0
+                    );
+
+                    [
+                        store.formatDate(date),
+                        transaction.id,
+                        `${itemCount} item${itemCount === 1 ? '' : 's'}`,
+                        store.formatCurrency(transaction.total)
+                    ].forEach((value) => {
+
+                        const cell = document.createElement('td');
+
+                        cell.textContent = value;
+
+                        row.append(cell);
+                    });
+
+                    const statusCell = document.createElement('td');
+
+                    const badge = document.createElement('span');
+
+                    badge.className = 'status-badge';
+                    badge.textContent = transaction.status || 'Completed';
+
+                    statusCell.append(badge);
+                    row.append(statusCell);
+
+                    const actionCell = document.createElement('td');
+
+                    actionCell.className = 'transaction-actions';
+
+                    const menu = document.createElement('div');
+
+                    menu.className = 'transaction-menu';
+
+                    const menuButton = document.createElement('button');
+
+                    menuButton.className = 'more-actions';
+                    menuButton.type = 'button';
+                    menuButton.setAttribute(
+                        'aria-label',
+                        `More actions for ${transaction.id}`
+                    );
+                    menuButton.setAttribute('aria-haspopup', 'true');
+                    menuButton.setAttribute('aria-expanded', 'false');
+                    menuButton.dataset.menuToggle = '';
+
+                    const ellipsis = document.createElement('i');
+
+                    ellipsis.className = 'fa-solid fa-ellipsis-vertical';
+
+                    menuButton.append(ellipsis);
+
+                    const menuPanel = document.createElement('div');
+
+                    menuPanel.className = 'transaction-menu-panel';
+                    menuPanel.hidden = true;
+
+                    const viewButton = document.createElement('button');
+
+                    viewButton.type = 'button';
+                    viewButton.dataset.viewReceipt = transaction.id;
+
+                    const viewIcon = document.createElement('i');
+
+                    viewIcon.className = 'fa-regular fa-eye';
+
+                    viewButton.append(
+                        viewIcon,
+                        document.createTextNode(' View details')
+                    );
+
+                    menuPanel.append(viewButton);
+                    menu.append(menuButton, menuPanel);
+                    actionCell.append(menu);
+                    row.append(actionCell);
+
+                    body.append(row);
+                });
+
+                document.getElementById('salesCount').textContent =
+                    `${filtered.length} transaction${filtered.length === 1 ? '' : 's'}`;
+
+                empty.hidden = filtered.length > 0;
+
+                empty.textContent = transactions.length
+                    ? 'No transactions match your filters.'
+                    : 'No transactions recorded yet.';
+            }
+
+            // Load transactions from the MySQL database.
+            async function loadTransactions() {
+
+                empty.hidden = false;
+                empty.textContent = 'Loading transactions...';
+
+                try {
+
+                    const response = await fetch(
+                        '../../user_sales_history.php',
+                        {
+                            method: 'GET',
+                            credentials: 'same-origin',
+                            headers: {
+                                'Accept': 'application/json'
+                            }
+                        }
+                    );
+
+                    const data = await response.json();
+
+                    if (!response.ok || !data.success) {
+                        throw new Error(
+                            data.message || 'Unable to load sales history.'
+                        );
+                    }
+
+                    transactions = data.transactions
+                        .filter((transaction) =>
+                            transaction &&
+                            typeof transaction.date === 'string' &&
+                            Array.isArray(transaction.items)
+                        )
+                        .sort((a, b) =>
+                            new Date(b.date.replace(' ', 'T')) -
+                            new Date(a.date.replace(' ', 'T'))
+                        );
+
+                    if (transactions.length > 0) {
+
+                        const dates = transactions
+                            .map((transaction) =>
+                                localDateKey(
+                                    new Date(transaction.date.replace(' ', 'T'))
+                                )
+                            )
+                            .sort();
+
+                        from.value = dates[0];
+                        to.value = dates[dates.length - 1];
+                    }
+
+                    render();
+
+                } catch (error) {
+
+                    console.error(
+                        'User sales history could not be loaded:',
+                        error
+                    );
+
+                    transactions = [];
+                    body.replaceChildren();
+
+                    document.getElementById('salesCount').textContent =
+                        '0 transactions';
+
+                    empty.hidden = false;
+                    empty.textContent =
+                        'Unable to load sales history. Please check your Staff login.';
+
+                    store.makeNotice(
+                        'Sales history could not be loaded. Please check your login.'
+                    );
+                }
+            }
+
+            // Handle transaction menu and receipt viewing.
+            body.addEventListener('click', async (event) => {
+
+                const menuButton = event.target.closest('[data-menu-toggle]');
+
+                if (menuButton) {
+
+                    const panel = menuButton.nextElementSibling;
+                    const isOpening = panel.hidden;
+
+                    closeTransactionMenus();
+
+                    if (isOpening) {
+
+                        panel.hidden = false;
+
+                        menuButton.setAttribute('aria-expanded', 'true');
+
+                        positionTransactionMenu(menuButton, panel);
+                    }
+
+                    return;
+                }
+
+                const receiptButton = event.target.closest('[data-view-receipt]');
+
+                if (receiptButton) {
+
+                    closeTransactionMenus();
+
+                    const transaction = transactions.find(
+                        (item) => item.id === receiptButton.dataset.viewReceipt
+                    );
+
+                    if (transaction) {
+                        if (!transaction.items.length && transaction.sale_id) {
+                            try {
+                                const params = new URLSearchParams({
+                                    sale_id: String(transaction.sale_id)
+                                });
+                                const response = await fetch(
+                                    `../../user_sales_history.php?${params.toString()}`,
+                                    {
+                                        method: 'GET',
+                                        credentials: 'same-origin',
+                                        cache: 'no-store',
+                                        headers: {
+                                            'Accept': 'application/json'
+                                        }
+                                    }
+                                );
+                                const result = await response.json();
+
+                                if (!response.ok || !result.success) {
+                                    throw new Error(
+                                        result.message || 'Unable to retrieve receipt items.'
+                                    );
+                                }
+
+                                if (!Array.isArray(result.items) || !result.items.length) {
+                                    throw new Error('No product details were found for this sale.');
+                                }
+
+                                transaction.items = result.items;
+                            } catch (error) {
+                                console.error(
+                                    'Receipt product details could not be loaded:',
+                                    error
+                                );
+                                store.makeNotice(
+                                    error.message || 'Receipt product details could not be loaded.'
+                                );
+                                return;
+                            }
+                        }
+
+                        showReceipt(transaction);
+                    }
+
+                    return;
+                }
+
+                closeTransactionMenus();
+            });
+
+            document.addEventListener('click', (event) => {
+
+                if (!body.contains(event.target)) {
+                    closeTransactionMenus();
+                }
+            });
+
+            document.addEventListener('keydown', (event) => {
+
+                if (event.key === 'Escape') {
+                    closeTransactionMenus();
+                }
+            });
+
+            window.addEventListener('resize', closeTransactionMenus);
+
+            window.addEventListener(
+                'scroll',
+                closeTransactionMenus,
+                true
+            );
+
+            document.getElementById('closeReceipt').addEventListener(
+                'click',
+                () => receiptDialog.close()
+            );
+
+            document.getElementById('printReceipt').addEventListener(
+                'click',
+                () => window.print()
+            );
+
+            receiptDialog.addEventListener('click', (event) => {
+
+                if (event.target === receiptDialog) {
+                    receiptDialog.close();
+                }
+            });
+
+            // Apply filters.
+            document.getElementById('salesFilters').addEventListener(
+                'submit',
+                (event) => {
+
+                    event.preventDefault();
+
+                    if (from.value && to.value && from.value > to.value) {
+
+                        to.setCustomValidity(
+                            'End date must be on or after the start date.'
+                        );
+
+                        to.reportValidity();
+
+                        return;
+                    }
+
+                    to.setCustomValidity('');
+
+                    render();
+                }
+            );
+
+            [from, to].forEach((input) => {
+
+                input.addEventListener('change', () => {
+
+                    to.setCustomValidity('');
+
+                    render();
+                });
+            });
+
+            search.addEventListener('input', render);
+
+            // Clear filters.
+            document.getElementById('clearFilters').addEventListener(
+                'click',
+                () => {
+
+                    from.value = '';
+                    to.value = '';
+                    search.value = '';
+
+                    render();
+                }
+            );
+
+            // Initial database loading.
+            loadTransactions();
+
+        })();
+    </script>
+<script src="../js/staff-api.js"></script>
+<script src="../js/auth.js"></script>
+<script src="../js/notification-badge.js?v=20261120-stock-status"></script>
+</body>
+</html>
+

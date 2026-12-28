@@ -1,0 +1,80 @@
+.product-grid {
+    grid-template-columns: repeat(auto-fill, minmax(185px, 1fr));
+    gap: 12px;
+}
+
+.stock-status {
+    display: inline-flex;
+    align-self: flex-start;
+    margin-top: 6px;
+    padding: 4px 8px;
+    border-radius: 999px;
+    font-size: 10px;
+    font-weight: 600;
+    line-height: 1;
+}
+
+.stock-status.lowstock {
+    background: #fff0e8;
+    color: #b85827;
+}
+
+.stock-status.normal {
+    background: #e6f6eb;
+    color: #27784a;
+}
+
+.stock-status.highstock {
+    background: #e8f0ff;
+    color: #285a9b;
+}
+
+.pos-product {
+    min-height: 280px;
+    padding: 10px;
+}
+
+.pos-product-image-container {
+    height: 108px;
+    min-height: 108px;
+    flex-basis: 108px;
+    margin-bottom: 8px;
+}
+
+.pos-product .pname {
+    min-height: 38px;
+    line-height: 18px;
+}
+
+.pos-product .meta {
+    margin-top: 0;
+    min-height: 14px;
+}
+
+.pos-product .stock {
+    margin-top: 4px;
+    color: #707a74;
+    font-size: 11px;
+}
+
+.pos-product-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-top: auto;
+    min-height: 42px;
+    padding-top: 6px;
+    border-top: 1px solid #edf1ee;
+}
+
+.pos-product-footer .price {
+    min-width: 0;
+    margin-top: 0;
+    white-space: nowrap;
+}
+
+.pos-product-footer .plus {
+    position: static;
+    flex: 0 0 34px;
+}

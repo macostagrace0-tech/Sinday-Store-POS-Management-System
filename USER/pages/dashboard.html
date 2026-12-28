@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Sinday Store user dashboard and store activity overview.">
+    <title>Dashboard — Sinday Store</title>
+    <link rel="stylesheet" href="../css/dashboard.css?v=20261219-user-summary-grid">
+    <link rel="stylesheet" href="../css/responsive.css">
+    <link rel="stylesheet" href="../../dashboard-chart.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link rel="stylesheet" href="../../typography.css">
+</head>
+<body>
+    <aside class="sidebar">
+        <a class="brand" href="dashboard.html" aria-label="Sinday Store dashboard">
+            <img src="../../img/logo%20(1).png" alt="Sinday Store logo">
+            <span>SINDAY STORE<small>POS Management System</small></span>
+        </a>
+
+        <nav class="sidebar-nav" aria-label="Main navigation">
+            <a class="nav-item active" href="dashboard.html" aria-current="page">
+                <i class="fa-solid fa-house" aria-hidden="true"></i><span>Dashboard</span>
+            </a>
+            <a class="nav-item" href="inventory.html">
+                <i class="fa-solid fa-box-open" aria-hidden="true"></i><span>Inventory</span>
+            </a>
+            <a class="nav-item" href="pos.html">
+                <i class="fa-solid fa-cash-register" aria-hidden="true"></i><span>Point of Sales</span>
+            </a>
+            <a class="nav-item" href="saleshistory.html">
+                <i class="fa-solid fa-chart-column" aria-hidden="true"></i><span>Sales History</span>
+            </a>
+            <a class="nav-item" href="notification.html">
+                <i class="fa-regular fa-bell" aria-hidden="true"></i><span>Notifications</span>
+            </a>
+        </nav>
+
+        <div class="profile">
+            <span class="profile-mark" aria-hidden="true"><i class="fa-solid fa-user"></i></span>
+            <span class="profile-information"><strong>My Profile</strong><small>User</small></span>
+        </div>
+    </aside>
+
+    <main class="main">
+        <header class="topbar">
+            <div>
+                <h1>Dashboard</h1>
+                <p>Store activity at a glance</p>
+            </div>
+            <div class="header-date"><i class="fa-regular fa-calendar" aria-hidden="true"></i><span id="dashboardDate"></span></div>
+        </header>
+
+        <div class="content">
+            <section class="welcome">
+                <p class="eyebrow">STORE OVERVIEW</p>
+                <h2 id="greeting">Good day!</h2>
+                <p>Here’s what’s happening in your store today.</p>
+            </section>
+
+            <section class="summary-grid" aria-label="Store summary">
+                <article class="summary-card">
+                    <div class="metric-icon green"><i class="fa-solid fa-cart-shopping" aria-hidden="true"></i></div>
+                    <p class="metric-title">Total Sales</p>
+                    <strong class="metric-value">₱0.00</strong>
+                    <small class="metric-note">Today</small>
+                </article>
+
+                <article class="summary-card">
+                    <div class="metric-icon blue"><i class="fa-solid fa-boxes-stacked" aria-hidden="true"></i></div>
+                    <p class="metric-title">Total Items Sold</p>
+                    <strong class="metric-value">0</strong>
+                    <small class="metric-note">Today</small>
+                </article>
+
+                <article class="summary-card">
+                    <div class="metric-icon purple"><i class="fa-solid fa-box-open" aria-hidden="true"></i></div>
+                    <p class="metric-title">Total Transactions Today</p>
+                    <strong class="metric-value">0</strong>
+                    <small class="metric-note">Completed transactions today</small>
+                </article>
+
+                <article class="summary-card">
+                    <div class="metric-icon orange"><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i></div>
+                    <p class="metric-title">Low Stock Items</p>
+                    <strong class="metric-value">0</strong>
+                    <small class="metric-note">Below configured threshold</small>
+                </article>
+                <article class="summary-card"><div class="metric-icon blue"><i class="fa-solid fa-boxes-stacked" aria-hidden="true"></i></div><p class="metric-title">Total Active Products</p><strong class="metric-value">0</strong><small class="metric-note">In inventory</small></article>
+            </section>
+
+            <section class="dashboard-grid">
+                <div class="left-column">
+                <article class="panel recent-panel">
+                    <div class="panel-heading">
+                        <div><h2>Recent Transactions</h2><p>Latest completed sales</p></div>
+                        <a href="saleshistory.html">View history <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+                    </div>
+                    
+                    <div class="sales-table" role="table" aria-label="Recent transactions">
+                        <div class="table-head" role="row">
+                            <span role="columnheader">Receipt</span>
+                            <span role="columnheader">Date</span>
+                            <span role="columnheader">Items</span>
+                            <span role="columnheader">Total</span>
+                            <span role="columnheader">Cashier</span>
+                        </div>
+                        <div class="transaction-list">
+                            <p class="empty-state">No transactions yet. Completed sales will appear here.</p>
+                        </div>
+                    </div>
+                </article>
+                    <article class="panel notification-panel"><div class="panel-heading"><div><h2>Recent Notifications</h2><p>Notifications for your account</p></div><a href="notification.html">View All</a></div><div class="dashboard-data-list" data-dashboard-notifications></div></article>
+                </div>
+
+                <div class="right-column">
+                    <article
+                        class="panel dashboard-chart-card"
+                        data-dashboard-chart
+                        data-endpoint="../../user_dashboard_chart.php"
+                        data-value-key="sales_revenue"
+                        data-login-url="login.html">
+                        <div class="dashboard-chart-header">
+                            <div class="dashboard-chart-heading">
+                                <h2>Sales Overview</h2>
+                                <p>Track your store sales over time.</p>
+                            </div>
+                            <div class="dashboard-chart-filters" role="group" aria-label="Sales date range">
+                                <button type="button" data-period="today" aria-pressed="false">Today</button>
+                                <button type="button" data-period="week" aria-pressed="false">This Week</button>
+                                <button type="button" data-period="month" aria-pressed="true">This Month</button>
+                                <button type="button" data-period="custom" aria-pressed="false">Custom</button>
+                            </div>
+                        </div>
+                        <div class="dashboard-chart-custom" data-chart-custom hidden>
+                            <label>Start date
+                                <input type="date" data-chart-start required>
+                            </label>
+                            <label>End date
+                                <input type="date" data-chart-end required>
+                            </label>
+                            <button type="button" data-chart-apply disabled>Apply</button>
+                        </div>
+                        <p class="dashboard-chart-validation" data-chart-validation aria-live="polite"></p>
+                        <p class="dashboard-chart-status" data-chart-status aria-live="polite"></p>
+                        <div class="dashboard-chart-plot" data-chart-render></div>
+                    </article>
+                    <article class="panel notification-panel low-stock-panel" id="notifications">
+                        <div class="panel-heading">
+                            <div><h2>Low Stock Items</h2><p>Inventory items to check</p></div>
+                            <span class="notification-count">0</span>
+                        </div>
+                        <div class="stock-list"><p class="empty-state">No low-stock items to review.</p></div>
+                    </article>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    
+<script>
+document.addEventListener("DOMContentLoaded", async function () {
+
+    const dateLabel = document.getElementById("dashboardDate");
+    const greeting = document.getElementById("greeting");
+
+    const now = new Date();
+
+    // Display current date
+    dateLabel.textContent = new Intl.DateTimeFormat("en-PH", {
+        weekday: "short",
+        year: "numeric",
+        month: "short",
+        day: "numeric"
+    }).format(now);
+
+    // Display greeting
+    const hour = now.getHours();
+
+    greeting.textContent =
+        hour < 12 ? "Good morning!" :
+        hour < 18 ? "Good afternoon!" :
+        "Good evening!";
+
+    // Currency formatter
+    const formatCurrency = (amount) => {
+        return new Intl.NumberFormat("en-PH", {
+            style: "currency",
+            currency: "PHP"
+        }).format(Number(amount) || 0);
+    };
+
+    // Date formatter
+    const formatDate = (dateString) => {
+        const date = new Date(String(dateString).replace(" ", "T"));
+        if (Number.isNaN(date.getTime())) return "N/A";
+        return new Intl.DateTimeFormat("en-PH", { month: "short", day: "numeric", year: "numeric" }).format(date);
+    };
+
+    try {
+
+        // Get dashboard information from MySQL
+        const response = await fetch("../../user_dashboard.php", {
+            method: "GET",
+            credentials: "same-origin"
+        });
+
+        const data = await response.json();
+
+        if (response.status === 401) {
+            window.location.href = "login.html";
+            return;
+        }
+
+        if (!response.ok || !data.success) {
+            throw new Error(data.message || "Unable to load dashboard data.");
+        }
+
+        // ==================================
+        // SUMMARY CARDS
+        // ==================================
+
+        const metrics = document.querySelectorAll(".metric-value");
+
+        metrics[0].textContent = formatCurrency(data.summary.today_sales);
+        metrics[1].textContent = Number(data.summary.today_items).toLocaleString("en-PH");
+        metrics[2].textContent = Number(data.summary.today_transactions).toLocaleString("en-PH");
+        metrics[3].textContent = Number(data.summary.low_stock_count).toLocaleString("en-PH");
+        metrics[4].textContent = Number(data.summary.total_products).toLocaleString("en-PH");
+
+        // Update low-stock description
+        document.querySelectorAll(".metric-note")[3].textContent = "Below configured threshold";
+
+        // ==================================
+        // RECENT TRANSACTIONS
+        // ==================================
+
+        const transactionList = document.querySelector(".transaction-list");
+
+        transactionList.replaceChildren();
+
+        if (!data.transactions.length) {
+
+            const empty = document.createElement("p");
+            empty.className = "empty-state";
+            empty.textContent = "No transactions yet. Completed sales will appear here.";
+
+            transactionList.appendChild(empty);
+
+        } else {
+
+            data.transactions.forEach((transaction) => {
+
+                const row = document.createElement("div");
+
+                row.className = "sale-row";
+                row.setAttribute("role", "row");
+
+                const values = [
+                    transaction.receipt_number || transaction.sale_id,
+                    formatDate(transaction.sale_date),
+                    Number(transaction.total_items).toLocaleString("en-PH"),
+                    formatCurrency(transaction.total_amount),
+                    transaction.cashier || "Unknown cashier"
+                ];
+
+                const labels = ["Receipt", "Date", "Items", "Total", "Cashier"];
+
+                values.forEach((value, index) => {
+
+                    const cell = document.createElement(index === 3 ? "strong" : "span");
+
+                    cell.setAttribute("role", "cell");
+                    cell.textContent = value;
+                    cell.dataset.label = labels[index];
+
+                    row.appendChild(cell);
+
+                });
+
+                transactionList.appendChild(row);
+
+            });
+
+        }
+
+        // RECENT STAFF NOTIFICATIONS
+        const notificationList = document.querySelector("[data-dashboard-notifications]");
+        if (notificationList) {
+            notificationList.replaceChildren();
+            if (!data.notifications.length) {
+                const empty = document.createElement("p"); empty.className = "empty-state"; empty.textContent = "No recent notifications."; notificationList.append(empty);
+            } else data.notifications.forEach((notification) => {
+                const row = document.createElement("div"); row.className = "dashboard-data-row";
+                const title = document.createElement("strong"); title.textContent = notification.title;
+                const message = document.createElement("span"); message.textContent = notification.message;
+                row.append(title, message); notificationList.append(row);
+            });
+        }
+
+        // ==================================
+        // LOW-STOCK NOTIFICATIONS
+        // ==================================
+
+        const stockList = document.querySelector(".stock-list");
+        const notificationCount = document.querySelector(".notification-count");
+
+        const lowStock = data.low_stock || [];
+
+        notificationCount.textContent = lowStock.length;
+
+        stockList.replaceChildren();
+
+        if (!lowStock.length) {
+
+            const empty = document.createElement("p");
+
+            empty.className = "empty-state";
+            empty.textContent = "No low-stock items to review.";
+
+            stockList.appendChild(empty);
+
+        } else {
+
+            lowStock.slice(0, 5).forEach((product) => {
+
+                const item = document.createElement("div");
+                item.className = "stock-row";
+
+                const name = document.createElement("div");
+                name.className = "stock-name";
+                const productName = document.createElement("strong"); productName.textContent = product.product_name;
+                const category = document.createElement("small"); category.textContent = product.category_name || "Uncategorized";
+                name.append(productName, category);
+
+                const quantity = document.createElement("div");
+                quantity.className = "stock-details";
+                const unit = product.unit || "units";
+                const currentStock = document.createElement("strong");
+                currentStock.textContent = `${Number(product.stock_quantity)} ${unit}`;
+                const details = document.createElement("div");
+                details.className = "stock-meta-row";
+                const threshold = document.createElement("span");
+                threshold.className = "stock-threshold";
+                threshold.textContent = `Threshold: ${product.low_stock_threshold} ${unit}`;
+                const status = document.createElement("span");
+                status.className = "stock-status";
+                status.textContent = "LOW STOCK";
+                details.append(threshold, status);
+                quantity.append(currentStock, details);
+
+                item.append(name, quantity);
+
+                stockList.appendChild(item);
+
+            });
+
+        }
+
+    } catch (error) {
+
+        console.error("Dashboard loading error:", error);
+
+        const transactionList = document.querySelector(".transaction-list");
+
+        transactionList.innerHTML = "";
+
+        const message = document.createElement("p");
+        message.className = "empty-state";
+        message.textContent = "Unable to load dashboard data. Please reload the page.";
+
+        transactionList.appendChild(message);
+
+    }
+
+});
+</script>
+
+<script src="../../dashboard-chart.js"></script>
+<script src="../js/staff-api.js"></script>
+<script src="../js/auth.js"></script>
+<script src="../js/notification-badge.js?v=20261120-stock-status"></script>
+</body>
+</html>
+

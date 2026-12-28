@@ -1,0 +1,908 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Point of Sales — Sinday Store</title>
+
+    <link rel="stylesheet" href="../../ADMIN/css/POS.css?v=20261124">
+    <link rel="stylesheet" href="../../ADMIN/css/responsive.css">
+    <link rel="stylesheet" href="../css/pos-user.css?v=20261124-layout">
+    <link rel="stylesheet" href="../css/responsive.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link rel="stylesheet" href="../../typography.css">
+</head>
+
+<body>
+
+<aside class="sidebar">
+    <a class="brand" aria-label="Sinday Store dashboard">
+        <img src="../img/logo%20(1).png" alt="Sinday Store logo">
+        <span class="brand-name">
+            SINDAY STORE
+            <small>POS Management System</small>
+        </span>
+    </a>
+
+    <nav class="sidebar-nav" aria-label="Main navigation">
+        <a class="nav-item" href="dashboard.html">
+            <i class="fa-solid fa-house"></i><span>Dashboard</span>
+        </a>
+        <a class="nav-item" href="inventory.html">
+            <i class="fa-solid fa-box-open"></i><span>Inventory</span>
+        </a>
+        <a class="nav-item active" href="pos.html" aria-current="page">
+            <i class="fa-solid fa-cash-register"></i><span>Point of Sales</span>
+        </a>
+        <a class="nav-item" href="saleshistory.html">
+            <i class="fa-solid fa-chart-column"></i><span>Sales History</span>
+        </a>
+        <a class="nav-item" href="notification.html">
+            <i class="fa-regular fa-bell"></i><span>Notifications</span>
+        </a>
+    </nav>
+
+    <div class="profile">
+        <span class="profile-mark"><i class="fa-solid fa-user"></i></span>
+        <div class="profile-information">
+            <div class="profile-name">My Profile</div>
+            <div class="profile-role">User</div>
+        </div>
+    </div>
+</aside>
+
+<main class="main">
+    <header class="topbar">
+        <h1>Point of Sale</h1>
+    </header>
+
+    <section class="pos-content">
+
+        <section class="card pos-left" aria-label="Products">
+            <form class="search" id="productSearchForm">
+                <input
+                    id="productSearch"
+                    type="search"
+                    aria-label="Search products"
+                    placeholder="Search product.."
+                >
+            </form>
+
+            <nav class="filters" id="categoryFilters" aria-label="Filter products by category">
+                <button class="filter active" type="button" data-category="all" aria-pressed="true">All</button>
+                <button class="filter" type="button" data-category="beverages" aria-pressed="false">Beverages</button>
+                <button class="filter" type="button" data-category="snacks" aria-pressed="false">Snacks</button>
+                <button class="filter" type="button" data-category="canned-goods" aria-pressed="false">Canned Goods</button>
+                <button class="filter" type="button" data-category="instant-noodles" aria-pressed="false">Instant Noodles</button>
+                <button class="filter" type="button" data-category="personal-care" aria-pressed="false">Personal Care</button>
+                <button class="filter" type="button" data-category="laundry" aria-pressed="false">Laundry</button>
+                <button class="filter" type="button" data-category="school-supplies" aria-pressed="false">School Supplies</button>
+                <button class="filter" type="button" data-category="condiments" aria-pressed="false">Condiments</button>
+                <button class="filter" type="button" data-category="biscuits" aria-pressed="false">Biscuits</button>
+                <button class="filter" type="button" data-category="household-items" aria-pressed="false">Household Items</button>
+            </nav>
+
+            <div class="product-grid" id="productGrid" aria-live="polite">
+                <p class="no-products" id="productsEmpty" hidden></p>
+            </div>
+        </section>
+
+        <aside class="card cart" aria-labelledby="cartHeading">
+
+            <div class="cart-date">
+                <i class="fa-regular fa-calendar"></i>
+                <span class="sale-date" id="saleDate"></span>
+            </div>
+
+            <div class="data-panel-heading">
+                <h2 id="cartHeading">Current Sale</h2>
+                <span class="result-count" id="cartCount">0 items</span>
+            </div>
+
+            <div class="table-scroll">
+                <table class="cart-table">
+                    <thead>
+                        <tr>
+                            <th>Item</th>
+                            <th>Qty</th>
+                            <th>Price</th>
+                            <th>Total</th>
+                        </tr>
+                    </thead>
+                    <tbody id="cartItems">
+                        <tr>
+                            <td colspan="4" class="cart-empty">Add a product to begin.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="cart-totals">
+                <div>
+                    <span>Subtotal</span>
+                    <strong id="cartSubtotal">₱0.00</strong>
+                </div>
+                <div>
+                    <span>Discount</span>
+                    <strong id="cartDiscount">₱0.00</strong>
+                </div>
+                <div class="cart-grand-total">
+                    <span>Total</span>
+                    <strong id="cartTotal">₱0.00</strong>
+                </div>
+            </div>
+
+            <div class="payment-section">
+                <label for="amountPaid">Cash Received (₱)</label>
+                <input
+                    type="number"
+                    id="amountPaid"
+                    min="0"
+                    step="0.01"
+                    placeholder="Enter amount received"
+                    autocomplete="off"
+                >
+
+                <div class="change-display">
+                    <span>Change</span>
+                    <strong id="changeAmount" aria-live="polite">₱0.00</strong>
+                </div>
+            </div>
+
+            <div class="cart-actions">
+                <button class="button secondary clear" id="clearCart" type="button">Clear</button>
+                <button class="button complete" id="completeSale" type="button">Complete sale</button>
+            </div>
+        </aside>
+    </section>
+</main>
+
+<!-- SALES RECEIPT -->
+<dialog class="receipt-dialog" id="saleReceiptDialog" aria-labelledby="saleReceiptTitle">
+    <article class="receipt">
+
+        <header class="receipt-brand">
+            <img class="receipt-logo" src="../img/logo%20(1).png" alt="Sinday Store logo">
+            <strong>SINDAY STORE</strong>
+            <span>POS Management System</span>
+            <h2 id="saleReceiptTitle">Sales Receipt</h2>
+        </header>
+
+        <div class="receipt-meta">
+            <p><span>Date</span><strong id="saleReceiptDate"></strong></p>
+            <p><span>Cashier</span><strong id="saleReceiptCashier"></strong></p>
+            <p><span>Transaction</span><strong id="saleReceiptId"></strong></p>
+        </div>
+
+        <div class="receipt-lines">
+            <table class="receipt-table">
+                <thead>
+                    <tr>
+                        <th>Item</th>
+                        <th>Qty</th>
+                        <th>Price</th>
+                        <th>Total</th>
+                    </tr>
+                </thead>
+                <tbody id="saleReceiptItems"></tbody>
+            </table>
+        </div>
+
+        <div class="receipt-summary">
+            <p><span>Subtotal</span><strong id="saleReceiptSubtotal"></strong></p>
+            <p><span>Discount</span><strong id="saleReceiptDiscount"></strong></p>
+            <p class="receipt-total"><span>Total</span><strong id="saleReceiptTotal"></strong></p>
+            <p><span>Cash Received</span><strong id="saleReceiptAmountPaid"></strong></p>
+            <p><span>Change</span><strong id="saleReceiptChange"></strong></p>
+        </div>
+
+        <p class="receipt-thanks">
+            Thank you for shopping at<br>
+            Sinday Store!
+        </p>
+
+        <footer class="receipt-actions">
+            <button class="button secondary" id="closeSaleReceipt" type="button">Close</button>
+            <button class="button" id="printSaleReceipt" type="button">
+                <i class="fa-solid fa-print"></i> Print
+            </button>
+        </footer>
+    </article>
+</dialog>
+
+<script src="../js/user-store.js"></script>
+<script src="../js/staff-api.js"></script>
+
+<script>
+(() => {
+    'use strict';
+
+    const store = window.SindayUserStore;
+
+    if (!store) {
+        alert('The User POS store system could not be loaded.');
+        return;
+    }
+
+    const grid = document.getElementById('productGrid');
+    const cartContainer = document.getElementById('cartItems');
+    const search = document.getElementById('productSearch');
+    const empty = document.getElementById('productsEmpty');
+    const categoryFilters = document.getElementById('categoryFilters');
+    const receiptDialog = document.getElementById('saleReceiptDialog');
+    const amountPaidInput = document.getElementById('amountPaid');
+    const changeAmountDisplay = document.getElementById('changeAmount');
+    const completeButton = document.getElementById('completeSale');
+
+    const cart = new Map();
+
+    let selectedCategory = 'all';
+    let products = [];
+    let pendingCheckoutKey = null;
+    let pendingCheckoutSignature = null;
+
+    const today = new Date();
+
+    document.getElementById('saleDate').textContent =
+        store.formatDate(today);
+
+    function getAuthToken() {
+        return sessionStorage.getItem('sinday-staff-token');
+    }
+
+    function getCurrentUser() {
+        try {
+            return JSON.parse(sessionStorage.getItem('sinday-staff-user') || '{}');
+        } catch {
+            return {};
+        }
+    }
+
+    function slugify(value) {
+        return String(value || '')
+            .toLowerCase()
+            .replace(/[^a-z0-9]+/g, '-')
+            .replace(/^-|-$/g, '');
+    }
+
+    function getStockStatus(stock) {
+        if (stock <= 50) {
+            return { label: 'Low stock', className: 'lowstock' };
+        }
+
+        if (stock >= 200) {
+            return { label: 'High', className: 'highstock' };
+        }
+
+        return { label: 'Normal', className: 'normal' };
+    }
+
+    function calculateTotal() {
+        return [...cart.values()].reduce(
+            (sum, item) => sum + item.price * item.quantity,
+            0
+        );
+    }
+
+    function updateChange() {
+        const total = calculateTotal();
+        const amountPaid = Number(amountPaidInput.value);
+
+        const change = Number.isFinite(amountPaid)
+            ? Math.max(0, amountPaid - total)
+            : 0;
+
+        changeAmountDisplay.textContent = store.formatCurrency(change);
+    }
+
+    async function apiRequest(path, options = {}) {
+        const response = await window.sindayStaffApiFetch(path, options);
+
+        let result;
+
+        try {
+            result = await response.json();
+        } catch {
+            throw new Error(`The server returned an invalid response (${response.status}).`);
+        }
+
+        if (response.status === 401) {
+            sessionStorage.removeItem('sinday-staff-token');
+            sessionStorage.removeItem('sinday-staff-user');
+            window.location.href = 'login.html';
+            throw new Error('Your Staff session has expired. Please log in again.');
+        }
+
+        return { response, result };
+    }
+
+    // LOAD PRODUCTS FROM FASTAPI
+    async function loadProducts() {
+        try {
+            const { response, result } = await apiRequest('/api/staff/inventory', {
+                method: 'GET'
+            });
+
+            if (!response.ok || !result.success) {
+                throw new Error(result.detail || result.message || 'Could not load inventory.');
+            }
+
+            products = result.products.map(product => ({
+                id: String(product.product_id),
+                name: product.product_name,
+                category: product.category_name || 'Uncategorized',
+                price: Number(product.selling_price),
+                stock: Math.max(0, Number(product.stock_quantity) || 0),
+                unit: product.unit,
+                image: product.product_image
+            }));
+
+            // Remove cart items if products have become inactive or unavailable.
+            for (const [id, item] of cart.entries()) {
+                const latest = products.find(product => product.id === id);
+
+                if (!latest) {
+                    cart.delete(id);
+                    store.makeNotice(`${item.name} is no longer available and was removed from the cart.`);
+                    continue;
+                }
+
+                item.price = latest.price;
+                item.stock = latest.stock;
+                item.name = latest.name;
+                item.category = latest.category;
+                item.unit = latest.unit;
+
+                if (item.quantity > latest.stock) {
+                    item.quantity = latest.stock;
+
+                    if (item.quantity <= 0) {
+                        cart.delete(id);
+                    } else {
+                        store.makeNotice(`The available stock for ${item.name} has changed.`);
+                    }
+                }
+            }
+
+            renderProducts();
+            renderCart();
+
+        } catch (error) {
+            console.error('Products could not be loaded:', error);
+
+            products = [];
+            renderProducts();
+
+            if (error.message.includes('session')) {
+                return;
+            }
+
+            store.makeNotice(error.message || 'Products could not be loaded. Check your Staff login and API.');
+        }
+    }
+
+    // CREATE PRODUCT IMAGE
+    function createProductImage(product, card) {
+        if (!product.image) return null;
+
+        card.classList.add('has-image');
+
+        const image = document.createElement('img');
+        image.alt = product.name;
+        image.loading = 'lazy';
+
+        image.onerror = () => {
+            card.classList.remove('has-image');
+            image.remove();
+        };
+
+        image.src = new URL(
+            '../../' + String(product.image).replace(/^\/+/, ''),
+            window.location.href
+        ).href;
+
+        return image;
+    }
+
+    // DISPLAY PRODUCTS
+    function renderProducts() {
+        const query = search.value.trim().toLowerCase();
+
+        const visible = products.filter(product => {
+            const matchesCategory =
+                selectedCategory === 'all' ||
+                slugify(product.category) === selectedCategory;
+
+            const matchesName =
+                String(product.name || '').toLowerCase().includes(query);
+
+            return matchesCategory && matchesName;
+        });
+
+        grid.replaceChildren();
+
+        visible.forEach(product => {
+            const card = document.createElement('article');
+            card.className = 'card pos-product';
+
+            const productImage = createProductImage(product, card);
+
+            const title = document.createElement('div');
+            title.className = 'pname';
+            title.textContent = product.name;
+
+            const category = document.createElement('div');
+            category.className = 'meta';
+            category.textContent = product.category || 'Uncategorized';
+
+            const stockStatus = getStockStatus(product.stock);
+
+            const status = document.createElement('span');
+            status.className = `stock-status ${stockStatus.className}`;
+            status.textContent = stockStatus.label;
+            status.setAttribute('aria-label', `Stock status: ${stockStatus.label}`);
+
+            const stock = document.createElement('div');
+            stock.className = 'stock';
+            stock.textContent = `${product.stock} ${product.unit || 'units'} available`;
+
+            const price = document.createElement('div');
+            price.className = 'price';
+            price.textContent = store.formatCurrency(product.price);
+
+            const button = document.createElement('button');
+            button.className = 'plus';
+            button.type = 'button';
+            button.dataset.addProduct = product.id;
+            button.textContent = '+';
+            button.disabled = product.stock <= 0;
+
+            button.setAttribute(
+                'aria-label',
+                product.stock > 0
+                    ? `Add ${product.name} to sale`
+                    : `${product.name} is out of stock`
+            );
+
+            if (button.disabled) {
+                button.title = `${product.name} is out of stock`;
+            }
+
+            const footer = document.createElement('div');
+            footer.className = 'pos-product-footer';
+            footer.append(price, button);
+
+            if (productImage) card.append(productImage);
+
+            card.append(title, category, status, stock, footer);
+            grid.append(card);
+        });
+
+        empty.hidden = visible.length > 0;
+
+        empty.textContent = products.length
+            ? 'No products match this category or search.'
+            : 'No products are available. Check your inventory or API connection.';
+    }
+
+    // DISPLAY CART
+    function renderCart() {
+        cartContainer.replaceChildren();
+
+        let total = 0;
+        let itemCount = 0;
+
+        if (!cart.size) {
+            const row = document.createElement('tr');
+            const cell = document.createElement('td');
+
+            cell.className = 'cart-empty';
+            cell.colSpan = 4;
+            cell.textContent = 'Add a product to begin.';
+
+            row.append(cell);
+            cartContainer.append(row);
+        }
+
+        cart.forEach(item => {
+            total += item.price * item.quantity;
+            itemCount += item.quantity;
+
+            const row = document.createElement('tr');
+
+            const name = document.createElement('span');
+            name.className = 'cart-item-name';
+            name.textContent = item.name;
+
+            const removeButton = document.createElement('button');
+            removeButton.type = 'button';
+            removeButton.className = 'cart-remove';
+            removeButton.textContent = '×';
+            removeButton.dataset.removeProduct = item.id;
+            removeButton.setAttribute('aria-label', `Remove ${item.name} from sale`);
+
+            const nameCell = document.createElement('td');
+            nameCell.append(name, removeButton);
+
+            const quantityCell = document.createElement('td');
+
+            [['−', -1], [String(item.quantity), 0], ['+', 1]]
+                .forEach(([label, change]) => {
+                    if (change === 0) {
+                        const value = document.createElement('span');
+                        value.textContent = label;
+                        quantityCell.append(value);
+                        return;
+                    }
+
+                    const button = document.createElement('button');
+                    button.type = 'button';
+                    button.textContent = label;
+                    button.dataset.change = String(change);
+                    button.dataset.productId = item.id;
+
+                    button.setAttribute(
+                        'aria-label',
+                        `${change < 0 ? 'Remove one' : 'Add one'} ${item.name}`
+                    );
+
+                    button.disabled =
+                        (change < 0 && item.quantity === 1) ||
+                        (change > 0 && item.quantity >= item.stock);
+
+                    quantityCell.append(button);
+                });
+
+            const priceCell = document.createElement('td');
+            priceCell.textContent = store.formatCurrency(item.price);
+
+            const totalCell = document.createElement('td');
+            totalCell.textContent = store.formatCurrency(item.price * item.quantity);
+
+            row.append(nameCell, quantityCell, priceCell, totalCell);
+            cartContainer.append(row);
+        });
+
+        document.getElementById('cartSubtotal').textContent =
+            store.formatCurrency(total);
+
+        document.getElementById('cartTotal').textContent =
+            store.formatCurrency(total);
+
+        // This POS currently has no discount entry.
+        document.getElementById('cartDiscount').textContent =
+            store.formatCurrency(0);
+
+        document.getElementById('cartCount').textContent =
+            `${itemCount} item${itemCount === 1 ? '' : 's'}`;
+
+        updateChange();
+    }
+
+    // DISPLAY SALES RECEIPT
+    function showSaleReceipt(transaction) {
+        const date = new Date(transaction.date);
+
+        document.getElementById('saleReceiptDate').textContent =
+            new Intl.DateTimeFormat('en-PH', {
+                year: 'numeric',
+                month: 'short',
+                day: 'numeric',
+                hour: 'numeric',
+                minute: '2-digit'
+            }).format(date);
+
+        document.getElementById('saleReceiptCashier').textContent =
+            transaction.cashier;
+
+        document.getElementById('saleReceiptId').textContent =
+            transaction.id;
+
+        document.getElementById('saleReceiptSubtotal').textContent =
+            store.formatCurrency(transaction.subtotal);
+
+        document.getElementById('saleReceiptDiscount').textContent =
+            store.formatCurrency(transaction.discount || 0);
+
+        document.getElementById('saleReceiptTotal').textContent =
+            store.formatCurrency(transaction.total);
+
+        document.getElementById('saleReceiptAmountPaid').textContent =
+            store.formatCurrency(transaction.amountPaid);
+
+        document.getElementById('saleReceiptChange').textContent =
+            store.formatCurrency(transaction.changeAmount);
+
+        const receiptItems = document.getElementById('saleReceiptItems');
+        receiptItems.replaceChildren();
+
+        transaction.items.forEach(item => {
+            const row = document.createElement('tr');
+
+            [
+                item.name,
+                String(item.quantity),
+                store.formatCurrency(item.price),
+                store.formatCurrency(item.subtotal)
+            ].forEach(text => {
+                const cell = document.createElement('td');
+                cell.textContent = text;
+                row.append(cell);
+            });
+
+            receiptItems.append(row);
+        });
+
+        receiptDialog.showModal();
+    }
+
+    // CHANGE PRODUCT QUANTITY
+    function changeQuantity(id, change) {
+        const product = products.find(item => item.id === id);
+
+        if (!product) return;
+
+        const current = cart.get(id);
+        const next = (current ? current.quantity : 0) + change;
+
+        if (next < 1) {
+            cart.delete(id);
+        } else if (next > product.stock) {
+            store.makeNotice(
+                `Only ${product.stock} ${product.unit || 'units'} of ${product.name} are available.`
+            );
+        } else {
+            cart.set(id, { ...product, quantity: next });
+        }
+
+        renderCart();
+    }
+
+    // ADD PRODUCTS TO CART
+    grid.addEventListener('click', event => {
+        const button = event.target.closest('[data-add-product]');
+
+        if (button) {
+            changeQuantity(button.dataset.addProduct, 1);
+        }
+    });
+
+    // CART BUTTONS
+    cartContainer.addEventListener('click', event => {
+        const removeButton = event.target.closest('[data-remove-product]');
+
+        if (removeButton) {
+            cart.delete(removeButton.dataset.removeProduct);
+            renderCart();
+            return;
+        }
+
+        const button = event.target.closest('[data-change]');
+
+        if (button) {
+            changeQuantity(
+                button.dataset.productId,
+                Number(button.dataset.change)
+            );
+        }
+    });
+
+    // SEARCH
+    search.addEventListener('input', renderProducts);
+
+    document.getElementById('productSearchForm')
+        .addEventListener('submit', event => event.preventDefault());
+
+    // CATEGORY FILTERS
+    categoryFilters.addEventListener('click', event => {
+        const button = event.target.closest('[data-category]');
+
+        if (!button) return;
+
+        selectedCategory = button.dataset.category;
+
+        categoryFilters.querySelectorAll('[data-category]')
+            .forEach(filter => {
+                const isActive = filter === button;
+                filter.classList.toggle('active', isActive);
+                filter.setAttribute('aria-pressed', String(isActive));
+            });
+
+        renderProducts();
+    });
+
+    // UPDATE CHANGE WHILE TYPING
+    amountPaidInput.addEventListener('input', updateChange);
+
+    // CLEAR CART
+    document.getElementById('clearCart').addEventListener('click', () => {
+        cart.clear();
+        amountPaidInput.value = '';
+        renderCart();
+    });
+
+    // CREATE A STABLE CHECKOUT REQUEST KEY
+    function getCheckoutKey(signature) {
+        if (pendingCheckoutSignature !== signature || !pendingCheckoutKey) {
+            pendingCheckoutSignature = signature;
+            pendingCheckoutKey = (
+                window.crypto && typeof window.crypto.randomUUID === 'function'
+            )
+                ? window.crypto.randomUUID()
+                : `sinday-${Date.now()}-${Math.random().toString(36).slice(2)}`;
+        }
+
+        return pendingCheckoutKey;
+    }
+
+    // COMPLETE SALE THROUGH FASTAPI
+    completeButton.addEventListener('click', async () => {
+        if (completeButton.disabled) return;
+
+        if (!cart.size) {
+            store.makeNotice('Add at least one product before completing the sale.');
+            return;
+        }
+
+        const total = calculateTotal();
+        const amountPaid = Number(amountPaidInput.value);
+
+        if (
+            amountPaidInput.value.trim() === '' ||
+            !Number.isFinite(amountPaid) ||
+            amountPaid < total
+        ) {
+            store.makeNotice(
+                `Insufficient payment. The customer must pay at least ${store.formatCurrency(total)}.`
+            );
+            amountPaidInput.focus();
+            return;
+        }
+
+        const change = Math.round((amountPaid - total) * 100) / 100;
+
+        if (!window.confirm(
+            `Total: ${store.formatCurrency(total)}\n` +
+            `Cash received: ${store.formatCurrency(amountPaid)}\n` +
+            `Change: ${store.formatCurrency(change)}\n\n` +
+            `Complete this sale?`
+        )) {
+            return;
+        }
+
+        completeButton.disabled = true;
+
+        const items = [...cart.values()].map(item => ({
+            product_id: Number(item.id),
+            quantity: item.quantity
+        }));
+
+        const payload = {
+            items,
+            amount_paid: amountPaid,
+            payment_method: 'cash'
+        };
+
+        const signature = JSON.stringify(payload);
+        const idempotencyKey = getCheckoutKey(signature);
+
+        try {
+            const { response, result } = await apiRequest('/api/staff/checkout', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'Idempotency-Key': idempotencyKey
+                },
+                body: JSON.stringify(payload)
+            });
+
+            if (!response.ok || !result.success || !result.sale) {
+                const error = new Error(
+                    result.detail || result.message || 'The sale could not be completed.'
+                );
+
+                error.status = response.status;
+                throw error;
+            }
+
+            const sale = result.sale;
+            const user = getCurrentUser();
+
+            const transaction = {
+                id: sale.receipt_number,
+                date: new Date().toISOString(),
+                cashier: user.full_name || user.username || 'Staff',
+                subtotal: Number(sale.subtotal),
+                discount: Number(sale.discount || 0),
+                total: Number(sale.total),
+                amountPaid: Number(sale.amount_paid),
+                changeAmount: Number(sale.change_amount),
+                items: sale.items.map(item => ({
+                    name: item.product_name,
+                    quantity: Number(item.quantity),
+                    price: Number(item.selling_price),
+                    subtotal: Number(item.line_total)
+                }))
+            };
+
+            cart.clear();
+            amountPaidInput.value = '';
+
+            pendingCheckoutKey = null;
+            pendingCheckoutSignature = null;
+
+            await loadProducts();
+            renderCart();
+
+            showSaleReceipt(transaction);
+
+            store.makeNotice(
+                `Sale completed successfully! Receipt: ${sale.receipt_number}`
+            );
+
+        } catch (error) {
+            console.error('FastAPI checkout failed:', error);
+
+            if (error.status && error.status !== 503 && error.status < 500) {
+                pendingCheckoutKey = null;
+                pendingCheckoutSignature = null;
+            }
+
+            if (error.status === 503 || !error.status) {
+                store.makeNotice(
+                    'Checkout outcome could not be confirmed. Do not submit a new sale yet. Verify the transaction in the database or sales records first.'
+                );
+            } else {
+                store.makeNotice(
+                    error.message || 'Checkout failed. Please check the sale details.'
+                );
+            }
+
+            await loadProducts();
+
+        } finally {
+            completeButton.disabled = false;
+        }
+    });
+
+    // CLOSE RECEIPT
+    document.getElementById('closeSaleReceipt')
+        .addEventListener('click', () => receiptDialog.close());
+
+    // PRINT RECEIPT
+    document.getElementById('printSaleReceipt')
+        .addEventListener('click', () => window.print());
+
+    // REFRESH INVENTORY WHEN STORAGE CHANGES
+    window.addEventListener('storage', event => {
+        if (event.key === store.inventoryKey) {
+            loadProducts();
+        }
+    });
+
+    // INITIAL LOAD
+    loadProducts();
+    renderCart();
+
+    // REFRESH INVENTORY WHILE POS IS OPEN
+    window.setInterval(() => {
+        if (!document.hidden && getAuthToken()) {
+            loadProducts();
+        }
+    }, 15000);
+
+    document.addEventListener('visibilitychange', () => {
+        if (!document.hidden && getAuthToken()) {
+            loadProducts();
+        }
+    });
+
+})();
+</script>
+
+<script src="../js/auth.js"></script>
+<script src="../js/notification-badge.js?v=20261120-stock-status"></script>
+
+</body>
+</html>

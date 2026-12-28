@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Sinday Store - Dashboard</title>
+
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="../css/dashboard.css?v=20261218-insight-cards">
+    <link rel="stylesheet" href="../css/responsive.css">
+    <link rel="stylesheet" href="../../typography.css">
+    <link rel="stylesheet" href="../../dashboard-chart.css">
+</head>
+
+<body>
+
+    <!-- ================= SIDEBAR ================= -->
+
+    <aside class="sidebar">
+
+        <div class="brand">
+            <img src="../images/logo%20(1).png" alt="Sinday Store logo">
+            <span class="brand-name">SINDAY STORE<small>POS Management System</small></span>
+        </div>
+
+        <nav class="sidebar-nav">
+
+            <a href="dashboard.html" class="nav-item active">
+                <i class="fa-solid fa-house"></i>
+                <span>Dashboard</span>
+                
+            </a>
+
+            <a href="inventory.html" class="nav-item">
+                <i class="fa-solid fa-box-open"></i>
+                <span>Inventory</span>
+            </a>
+
+            <a href="POS.html" class="nav-item">
+                <i class="fa-solid fa-coins"></i>
+                <span>Point of Sales</span>
+            </a>
+
+            <a href="sales.html" class="nav-item">
+                <i class="fa-solid fa-chart-column"></i>
+                <span>Sales</span>
+            </a>
+
+            <a href="earnings.html" class="nav-item">
+                <i class="fa-solid fa-sack-dollar"></i>
+                <span>Earnings</span>
+            </a>
+
+            <a href="reports.html" class="nav-item">
+                <i class="fa-solid fa-file-invoice"></i>
+                <span>Reports</span>
+            </a>
+
+            <a href="backup_restore.php" class="nav-item">
+                <i class="fa-solid fa-database" aria-hidden="true"></i>
+                <span>Backup &amp; Restore</span>
+            </a>
+
+        </nav>
+
+        <!-- Profile -->
+
+        <div class="profile">
+
+            <span class="profile-mark" aria-hidden="true"><i class="fa-solid fa-user"></i></span>
+
+            <div>
+                <div class="profile-name">My Profile</div>
+                <div class="profile-role">Admin</div>
+            </div>
+
+        </div>
+
+    </aside>
+
+
+    <!-- ================= MAIN CONTENT ================= -->
+
+    <main class="main">
+
+        <!-- Header -->
+
+        <header class="topbar">
+            <h1>Dashboard</h1>
+        </header>
+
+
+        <!-- Page Content -->
+
+        <div class="content">
+
+            <!-- Welcome -->
+
+            <section class="welcome">
+
+                <h2>Good Morning!</h2>
+
+                <p>
+                    Here’s an overview of today’s store activity
+                </p>
+
+            </section>
+
+
+            <!-- ================= SUMMARY CARDS ================= -->
+
+            <section class="summary-grid">
+
+                <!-- Total Sales -->
+
+                <article class="summary-card">
+
+                    <div class="summary-top">
+
+                        <div class="metric-icon green">
+                            <i class="fa-solid fa-cart-shopping"></i>
+                        </div>
+
+                        <span class="change positive">
+                            +15%
+                        </span>
+
+                    </div>
+
+                    <div class="metric-title">
+                        Total Sales
+                    </div>
+
+                    <div class="metric-value">
+                        ₱ 12,450
+                    </div>
+
+                    <div class="metric-note">
+                        From yesterday
+                    </div>
+
+                </article>
+
+
+                <!-- Total Items Sold -->
+
+                <article class="summary-card">
+
+                    <div class="summary-top">
+
+                        <div class="metric-icon blue">
+                            <i class="fa-solid fa-box-open"></i>
+                        </div>
+
+                        <span class="change positive">
+                            +14%
+                        </span>
+
+                    </div>
+
+                    <div class="metric-title">
+                        Total Items Sold
+                    </div>
+
+                    <div class="metric-value">
+                        500
+                    </div>
+
+                    <div class="metric-note">
+                        From yesterday
+                    </div>
+
+                </article>
+
+
+                <!-- Total Earnings -->
+
+                <article class="summary-card">
+
+                    <div class="summary-top">
+
+                        <div class="metric-icon green">
+                            <i class="fa-solid fa-wallet"></i>
+                        </div>
+
+                        <span class="change positive">
+                            +15%
+                        </span>
+
+                    </div>
+
+                    <div class="metric-title">
+                        Total Transactions
+                    </div>
+
+                    <div class="metric-value">
+                        ₱ 9,840
+                    </div>
+
+                    <div class="metric-note">
+                        From yesterday
+                    </div>
+
+                </article>
+
+
+                <!-- Low Stock -->
+
+                <article class="summary-card">
+
+                    <div class="summary-top">
+
+                        <div class="metric-icon orange">
+                            <i class="fa-solid fa-triangle-exclamation"></i>
+                        </div>
+
+                        <span class="change attention">
+                            Needs Attention
+                        </span>
+
+                    </div>
+
+                    <div class="metric-title">
+                        Low Stock Items
+                    </div>
+
+                    <div class="metric-value">
+                        3
+                    </div>
+
+                    <div class="metric-note">
+                        Items to restock
+                    </div>
+
+                </article>
+
+                <article class="summary-card"><div class="summary-top"><div class="metric-icon blue"><i class="fa-solid fa-boxes-stacked"></i></div></div><div class="metric-title">Total Products</div><div class="metric-value">0</div><div class="metric-note">Active products</div></article>
+                <article class="summary-card"><div class="summary-top"><div class="metric-icon green"><i class="fa-solid fa-chart-line"></i></div></div><div class="metric-title">Gross Profit</div><div class="metric-value" data-gross-profit>—</div><div class="metric-note">Today · historical cost based</div></article>
+            </section>
+
+
+
+            <!-- ================= LOWER DASHBOARD ================= -->
+
+            <section class="dashboard-grid" aria-label="Sales and inventory overview">
+
+
+                <!-- ================= LEFT COLUMN ================= -->
+
+                <div class="left-column">
+
+
+                    <article
+                        class="panel dashboard-chart-card"
+                        data-dashboard-chart
+                        data-endpoint="../../admin_dashboard_chart.php"
+                        data-value-key="sales_revenue"
+                        data-login-url="../pages/login.html">
+                        <div class="dashboard-chart-header">
+                            <div class="dashboard-chart-heading">
+                                <h2>Earnings Overview</h2>
+                                <p>Completed sales revenue by day.</p>
+                            </div>
+                            <div class="dashboard-chart-filters" role="group" aria-label="Earnings date range">
+                                <button type="button" data-period="today" aria-pressed="false">Today</button>
+                                <button type="button" data-period="week" aria-pressed="false">This Week</button>
+                                <button type="button" data-period="month" aria-pressed="true">This Month</button>
+                                <button type="button" data-period="custom" aria-pressed="false">Custom</button>
+                            </div>
+                        </div>
+                        <div class="dashboard-chart-custom" data-chart-custom hidden>
+                            <label>Start date
+                                <input type="date" data-chart-start required>
+                            </label>
+                            <label>End date
+                                <input type="date" data-chart-end required>
+                            </label>
+                            <button type="button" data-chart-apply disabled>Apply</button>
+                        </div>
+                        <p class="dashboard-chart-validation" data-chart-validation aria-live="polite"></p>
+                        <p class="dashboard-chart-status" data-chart-status aria-live="polite"></p>
+                        <div class="dashboard-chart-plot" data-chart-render></div>
+                    </article>
+
+
+                    <!-- LOW STOCK ALERT -->
+
+                    <article class="panel low-stock-panel">
+
+                        <div class="panel-heading">
+
+                            <div>
+
+                                <h3>
+                                    Low Stock Alert
+                                </h3>
+
+                                <span>
+                                    Restock these items before the next delivery window
+                                </span>
+
+                            </div>
+
+                            <div class="low-stock-actions">
+                                <span class="low-count">3 Items</span>
+                                <a class="dashboard-view-all" href="inventory.html">View All</a>
+                            </div>
+
+                        </div>
+
+
+                        <div class="stock-list">
+
+
+                            <!-- Product 1 -->
+
+                            <div class="stock-row">
+                                <div class="stock-name">
+
+                                    <strong>
+                                        Coca-Cola Mismo
+                                    </strong>
+
+                                    <small>
+                                        Beverages
+                                    </small>
+
+                                </div>
+
+                                <div class="stock-details">
+                                    <strong>5 cases left</strong>
+                                    <div class="stock-meta-row">
+                                        <span class="stock-status">LOW STOCK</span>
+                                    </div>
+                                </div>
+
+                            </div>
+
+
+                            <!-- Product 2 -->
+
+                            <div class="stock-row">
+                                <div class="stock-name">
+
+                                    <strong>
+                                        SkyFlakes Cracker 250g
+                                    </strong>
+
+                                    <small>
+                                        Snacks
+                                    </small>
+
+                                </div>
+
+                                <div class="stock-details">
+                                    <strong>10 packs left</strong>
+                                    <div class="stock-meta-row">
+                                        <span class="stock-status">LOW STOCK</span>
+                                    </div>
+                                </div>
+
+                            </div>
+
+
+                            <!-- Product 3 -->
+
+                            <div class="stock-row">
+                                <div class="stock-name">
+
+                                    <strong>
+                                        Safeguard Soap Icy Cool Mint 130g
+                                    </strong>
+
+                                    <small>
+                                        Household
+                                    </small>
+
+                                </div>
+
+                                <div class="stock-details">
+                                    <strong>20 pcs left</strong>
+                                    <div class="stock-meta-row">
+                                        <span class="stock-status">LOW STOCK</span>
+                                    </div>
+                                </div>
+
+                            </div>
+
+
+                        </div>
+
+                    </article>
+
+                </div>
+
+
+                <!-- ================= RECENT SALES ================= -->
+
+                <article class="panel recent-panel">
+
+                    <div class="recent-heading">
+
+                        <div>
+
+                            <h3>
+                                Recent Sales
+                            </h3>
+
+                            <span>
+                                Latest Transactions across all Sinday Store channels
+                            </span>
+
+                        </div>
+
+                        <a class="dashboard-view-all" href="sales.html">View All</a>
+                        <span class="transaction-badge">
+                            5 transactions
+                        </span>
+
+                    </div>
+
+
+                    <!-- Table -->
+
+                    <div class="sales-table">
+
+
+                        <!-- Table Header -->
+
+                        <div class="table-head">
+
+                            <span>
+                                Date
+                            </span>
+
+                            <span>
+                                Transaction<br>ID
+                            </span>
+
+                            <span>
+                                Items
+                            </span>
+
+                            <span>
+                                Total
+                            </span>
+
+                            <span>
+                                Cashier
+                            </span>
+
+                        </div>
+
+
+                        <!-- Sale 1 -->
+
+                        <div class="sale-row">
+
+                            <span>
+                                May 23,<br>
+                                2026
+                            </span>
+
+                            <span>
+                                TRX-10482
+                            </span>
+
+                            <span>
+                                Coca-Cola 1.5L,<br>
+                                SkyFlakes, Nescafe<br>
+                                3-in-1
+                            </span>
+
+                            <strong>
+                                ₱ 1,240
+                            </strong>
+
+                            <span>
+                                J. Santos
+                            </span>
+
+                        </div>
+
+
+                        <!-- Sale 2 -->
+
+                        <div class="sale-row">
+
+                            <span>
+                                May 23,<br>
+                                2026
+                            </span>
+
+                            <span>
+                                TRX-10481
+                            </span>
+
+                            <span>
+                                Coca-Cola 1.5L,<br>
+                                SkyFlakes, Nescafe<br>
+                                3-in-1
+                            </span>
+
+                            <strong>
+                                ₱ 860
+                            </strong>
+
+                            <span>
+                                J. Santos
+                            </span>
+
+                        </div>
+
+
+                        <!-- Sale 3 -->
+
+                        <div class="sale-row">
+
+                            <span>
+                                May 22,<br>
+                                2026
+                            </span>
+
+                            <span>
+                                TRX-10480
+                            </span>
+
+                            <span>
+                                Coca-Cola 1.5L,<br>
+                                SkyFlakes, Nescafe<br>
+                                3-in-1
+                            </span>
+
+                            <strong>
+                                ₱ 2,150
+                            </strong>
+
+                            <span>
+                                J. Santos
+                            </span>
+
+                        </div>
+
+
+                        <!-- Sale 4 -->
+
+                        <div class="sale-row">
+
+                            <span>
+                                May 22,<br>
+                                2026
+                            </span>
+
+                            <span>
+                                TRX-10479
+                            </span>
+
+                            <span>
+                                Coca-Cola 1.5L,<br>
+                                SkyFlakes, Nescafe<br>
+                                3-in-1
+                            </span>
+
+                            <strong>
+                                ₱ 540
+                            </strong>
+
+                            <span>
+                                J. Santos
+                            </span>
+
+                        </div>
+
+
+                        <!-- Sale 5 -->
+
+                        <div class="sale-row">
+
+                            <span>
+                                May 21,<br>
+                                2026
+                            </span>
+
+                            <span>
+                                TRX-10478
+                            </span>
+
+                            <span>
+                                Coca-Cola 1.5L,<br>
+                                SkyFlakes, Nescafe<br>
+                                3-in-1
+                            </span>
+
+                            <strong>
+                                ₱ 1,075
+                            </strong>
+
+                            <span>
+                                J. Santos
+                            </span>
+
+                        </div>
+
+                    </div>
+
+                </article>
+
+            </section>
+
+            <section class="dashboard-secondary-grid" aria-label="Additional store insights">
+                <article class="panel dashboard-data-panel">
+                    <div class="panel-heading">
+                        <div>
+                            <h3>Best-Selling Products</h3>
+                            <span>Last 30 days · completed sales</span>
+                        </div>
+                        <a href="reports.html">View All</a>
+                    </div>
+                    <div class="dashboard-data-list" data-best-sellers></div>
+                </article>
+                <article class="panel dashboard-data-panel">
+                    <div class="panel-heading">
+                        <div>
+                            <h3>Recent Inventory Activity</h3>
+                            <span>Latest stock movements</span>
+                        </div>
+                        <a href="inventory.html">View All</a>
+                    </div>
+                    <div class="dashboard-data-list" data-inventory-activity></div>
+                </article>
+                <article class="panel dashboard-data-panel notifications-data-panel">
+                    <div class="panel-heading">
+                        <div>
+                            <h3>Recent Notifications</h3>
+                            <span>Notifications for your account</span>
+                        </div>
+                        <a href="../../USER/pages/notification.html">View All</a>
+                    </div>
+                    <div class="dashboard-data-list" data-dashboard-notifications></div>
+                </article>
+            </section>
+
+        </div>
+
+    </main>
+
+    <script src="../js/store-data.js"></script>
+    <script src="../js/dashboard.js?v=20261218-insight-cards"></script>
+    <script src="../../dashboard-chart.js"></script>
+    <script src="../js/auth.js"></script>
+</body>
+</html>

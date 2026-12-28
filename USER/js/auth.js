@@ -1,0 +1,96 @@
+document.addEventListener("DOMContentLoaded", function () {
+    const API_BASE_URL = "http://localhost:8012";
+    const loginForm = document.getElementById("loginForm");
+
+    const navigation = document.querySelector(".sidebar-nav");
+    if (navigation && !navigation.querySelector("[data-auth-logout]")) {
+        const logoutLink = document.createElement("a");
+        logoutLink.href = "#logout";
+        logoutLink.className = "nav-item";
+        logoutLink.dataset.authLogout = "staff";
+        logoutLink.innerHTML = '<i class="fa-solid fa-right-from-bracket" aria-hidden="true"></i><span>Log out</span>';
+        logoutLink.addEventListener("click", async event => {
+            event.preventDefault();
+            logoutLink.setAttribute("aria-disabled", "true");
+            try {
+                const response = await fetch(`${API_BASE_URL}/api/auth/staff/logout`, {
+                    method: "POST",
+                    credentials: "include",
+                    headers: { "Accept": "application/json" }
+                });
+                const result = await response.json();
+                if (!response.ok || !result.success) {
+                    throw new Error(result.detail || "Unable to log out.");
+                }
+                sessionStorage.removeItem("sinday-staff-token");
+                sessionStorage.removeItem("sinday-staff-user");
+                window.location.href = "login.html";
+            } catch (error) {
+                logoutLink.removeAttribute("aria-disabled");
+                alert(error.message || "Unable to log out. Please try again.");
+            }
+        });
+        navigation.appendChild(logoutLink);
+    }
+
+    if (!loginForm) return;
+
+    loginForm.addEventListener("submit", async function (event) {
+        event.preventDefault();
+
+        const formMessage = document.getElementById("formMessage");
+        const submitButton = loginForm.querySelector('button[type="submit"]');
+
+        if (formMessage) formMessage.textContent = "";
+        if (submitButton) submitButton.disabled = true;
+
+        try {
+            const formData = new FormData(loginForm);
+
+            const response = await fetch(`${API_BASE_URL}/api/auth/token`, {
+                method: "POST",
+                credentials: "include",
+                headers: {
+                    "Content-Type": "application/x-www-form-urlencoded"
+                },
+                body: new URLSearchParams({
+                    username: formData.get("email").trim(),
+                    password: formData.get("password")
+                })
+            });
+
+            const result = await response.json();
+
+            if (!response.ok) {
+                throw new Error(result.detail || "Login failed.");
+            }
+
+            const staffResponse = await fetch(`${API_BASE_URL}/api/staff/me`, {
+                credentials: "omit",
+                headers: {
+                    "Authorization": `Bearer ${result.access_token}`
+                }
+            });
+
+            const user = await staffResponse.json();
+
+            if (!staffResponse.ok || user.role !== "staff") {
+                throw new Error("This account does not have Staff access.");
+            }
+
+            sessionStorage.setItem("sinday-staff-token", result.access_token);
+            sessionStorage.setItem("sinday-staff-user", JSON.stringify(user));
+
+            window.location.href = "dashboard.html";
+
+        } catch (error) {
+            if (formMessage) {
+                formMessage.textContent = error.message;
+            } else {
+                alert(error.message);
+            }
+        } finally {
+            if (submitButton) submitButton.disabled = false;
+        }
+    });
+});

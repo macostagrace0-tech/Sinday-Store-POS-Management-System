@@ -1,0 +1,264 @@
+:root {
+    --ui-font-body: 15px;
+    --ui-font-description: 14px;
+    --ui-font-label: 14px;
+    --ui-font-control: 15px;
+    --ui-font-helper: 12px;
+    --ui-font-table-heading: 13px;
+    --ui-font-table-cell: 14px;
+    --ui-font-button: 14px;
+}
+
+body {
+    font-size: var(--ui-font-body);
+    line-height: 1.5;
+}
+
+body p,
+body li {
+    line-height: 1.5;
+}
+
+body .main h1,
+body .app-shell h1,
+body .auth-panel h1,
+body .signup-card h1 {
+    font-size: 28px;
+    line-height: 1.2;
+}
+
+body .main h2,
+body .app-shell h2,
+body .auth-panel h2,
+body .signup-card h2 {
+    font-size: 20px;
+    line-height: 1.3;
+}
+
+body .main :is(.cart, .data-panel-heading, .panel-heading, .sales-page-heading, .sales-table-heading, .inventory-list-heading, .dialog-heading, .stock-history-title-copy, .receipt-brand) h2 {
+    font-size: 20px;
+    line-height: 1.3;
+}
+
+body .main h3,
+body .app-shell h3,
+body .main h4,
+body .app-shell h4 {
+    font-size: 18px;
+    line-height: 1.35;
+}
+
+body .main p,
+body .app-shell p,
+body .auth-panel .lead,
+body .auth-panel .brand-subtitle,
+body .auth-panel .brand-tagline,
+body .signup-card .signup-lead,
+body .signup-brand-copy > p {
+    font-size: var(--ui-font-description);
+    line-height: 1.5;
+}
+
+body .main label,
+body .app-shell label,
+body .auth-panel .field-label,
+body .signup-card .signup-label {
+    font-size: var(--ui-font-label);
+    line-height: 1.4;
+}
+
+body .main input,
+body .main select,
+body .main textarea,
+body .app-shell input,
+body .app-shell select,
+body .app-shell textarea,
+body .auth-panel .field input,
+body .signup-card .signup-field input {
+    font-size: var(--ui-font-control);
+    line-height: 1.4;
+}
+
+body .main input::placeholder,
+body .main textarea::placeholder,
+body .auth-panel input::placeholder,
+body .signup-card input::placeholder {
+    font-size: var(--ui-font-description);
+    line-height: 1.4;
+}
+
+body .main button,
+body .app-shell button,
+body .auth-panel button,
+body .signup-card button {
+    font-size: var(--ui-font-button);
+    line-height: 1.35;
+}
+
+body .main table th,
+body .app-shell table th {
+    font-size: var(--ui-font-table-heading);
+    line-height: 1.35;
+}
+
+body .main table td,
+body .app-shell table td {
+    font-size: var(--ui-font-table-cell);
+    line-height: 1.45;
+}
+
+body .main :is(.inventory-header, .table-head) {
+    font-size: var(--ui-font-table-heading);
+    line-height: 1.35;
+}
+
+body .main :is(.product-row, .sale-row) {
+    font-size: var(--ui-font-table-cell);
+    line-height: 1.45;
+}
+
+body .sidebar .nav-item {
+    font-size: 15px;
+    line-height: 1.4;
+}
+
+body .sidebar :is(.brand small, .brand-name small, .profile-role, .profile-information small) {
+    font-size: var(--ui-font-helper);
+    line-height: 1.4;
+}
+
+body .sidebar .profile-name {
+    font-size: 15px;
+    line-height: 1.4;
+}
+
+body .main :is(.topbar p, .header-date, .result-count, .inventory-result-count, .sales-result-count, .profile-role, .metric-note, .product-code, .inventory-updated, .history-record-count, .history-filter-heading span, .history-table-heading span, .stock-current-line, .form-message, .secure-note, .signup-message, .signup-switch, .switch, .forgot, .signup-forgot, .section-eyebrow, .panel-note, .breakdown-period, .category-meta small, .product-info small, .summary-copy small, .period-label, .chart-legend, .chart-axis-labels, .chart-footnote, .text-link, .dialog-kicker, .date-separator, .sales-summary-card small, .sales-receipt-brand > span, .sales-receipt-thanks, .stock-history-eyebrow, .history-filter-field > span, .history-filter-heading .history-record-count, .stock-history-title-copy p, .deleted-products-heading p, .deleted-product-row small, .deleted-product-row > span, .deleted-products-count, .inventory-list-heading p, .panel-heading span, .recent-heading span, .day-labels, .chart-footer span, .stock-name small, .stock-danger, .attention, .chart-column small, .notification-count, .stock-row span, .stock-row, .cart-date, .receipt-brand > span, .receipt-thanks, .notification-copy p, .brand-eyebrow, .brand-caption, .brand-overline, .signup-divider, .brand-tagline, .earning-kpi .delta, .category-meta small, .product-info small, .summary-copy small, .history-filter-field > span, .no-products, .pos-product .meta, .pos-product .stock, .pos-product .pname small, .receipt-meta p) {
+    font-size: var(--ui-font-helper);
+    line-height: 1.45;
+}
+
+body .main .topbar p {
+    font-size: var(--ui-font-description);
+}
+
+body .main :is(.metric-title, .sales-summary-card p, .inventory-stat p) {
+    font-size: 15px;
+    line-height: 1.4;
+}
+
+body .main :is(.product-name, .product-description, .pname, .cart-item-name, .summary-card .metric-title) {
+    font-size: 15px;
+    line-height: 1.4;
+}
+
+body .main :is(.category-meta, .product-category, .product-price, .product-cost-price, .product-stock, .report-actions) {
+    font-size: var(--ui-font-table-cell);
+    line-height: 1.4;
+}
+
+body .main :is(.stock-name strong, .chart-footer strong, .sale-row strong, .product-info b, .category-meta b, .product-revenue) {
+    font-size: var(--ui-font-table-cell);
+    line-height: 1.4;
+}
+
+body .main :is(.product-cell strong, .panel-heading a, .pos-category-filter, .welcome .eyebrow) {
+    font-size: var(--ui-font-description);
+    line-height: 1.45;
+}
+
+body .main :is(.report-tab, .period-button, .filter-field label, .sales-filter-field label, .custom-range label, .field-label, .signup-label) {
+    font-size: var(--ui-font-label);
+    line-height: 1.4;
+}
+
+body .main .chart-grid text,
+body .main .chart-x-labels text {
+    font-size: var(--ui-font-helper);
+}
+
+body .main :is(.sales-table th, .recent-table th, .products-table th, .detail-table th, .stock-history-table th, .cart-table th, .receipt-table th) {
+    font-size: var(--ui-font-table-heading);
+    line-height: 1.35;
+}
+
+body .main :is(.sales-table td, .recent-table td, .products-table td, .detail-table td, .stock-history-table td, .cart-table td, .receipt-table td) {
+    font-size: var(--ui-font-table-cell);
+    line-height: 1.45;
+}
+
+body .main :is(.metric-value, .sales-summary-card strong, .inventory-stat strong) {
+    font-size: 26px;
+    line-height: 1.25;
+}
+
+body .main :is(.panel-badge, .low-count, .transaction-badge, .status, .status-badge, .sale-status, .sales-status, .stock-status, .history-movement-badge, .change) {
+    font-size: 12px;
+    line-height: 1.35;
+}
+
+body .main :is(.no-products, .cart-empty, .empty-state, .inventory-empty, .sales-empty-state, .history-empty, .result-count) {
+    font-size: var(--ui-font-description);
+    line-height: 1.5;
+}
+
+body .main :is(.auth-btn, .signup-submit, .google-button, .button, .sales-action, .stock-action-button, .history-reset-button, .history-search-button, .report-tab, .period-button, .filter, .complete, .clear) {
+    font-size: var(--ui-font-button);
+    line-height: 1.35;
+}
+
+body :is(.site-header .main-nav a, .site-header .header-login, .hero-actions .button, .site-header .button) {
+    font-size: var(--ui-font-button);
+    line-height: 1.4;
+}
+
+body :is(.hero-description, .hero-support, .feature-item p, .benefit-item p) {
+    font-size: var(--ui-font-description);
+    line-height: 1.5;
+}
+
+body .feature-item h3 {
+    font-size: 20px;
+    line-height: 1.3;
+}
+
+body .benefit-item strong {
+    font-size: 15px;
+    line-height: 1.4;
+}
+
+body .main :is(.auth-btn, .signup-submit, .google-button, .button, .sales-action, .stock-action-button, .history-reset-button, .history-search-button, .report-tab, .period-button, .filter, .complete, .clear),
+body .auth-panel :is(.auth-btn, .forgot),
+body .signup-card :is(.signup-submit, .signup-forgot) {
+    padding-top: 9px;
+    padding-bottom: 9px;
+}
+
+body .auth-panel :is(.panel-kicker, .form-options, .remember, .forgot, .switch, .secure-note),
+body .signup-card :is(.signup-kicker, .signup-options, .signup-remember, .signup-forgot, .signup-switch, .signup-divider, .brand-caption) {
+    font-size: var(--ui-font-helper);
+    line-height: 1.45;
+}
+
+body .brand-panel :is(.brand-eyebrow, .brand-caption, .brand-tagline, .panel-kicker),
+body .signup-brand :is(.brand-overline, .brand-caption) {
+    font-size: var(--ui-font-helper);
+    line-height: 1.45;
+}
+
+@media (max-width: 650px) {
+    body .main h1,
+    body .app-shell h1 {
+        font-size: 24px;
+    }
+
+    body .main h2,
+    body .app-shell h2 {
+        font-size: 19px;
+    }
+}
+
+/* Readable text on the public Store landing page; the device mockup remains illustrative. */
+body :is(.site-brand small, .eyebrow, .hero-note, .visual-caption strong, .visual-caption small, .feature-item a, .footer-brand p, .footer-column p, .footer-column a, .footer-bottom) {
+    font-size: var(--ui-font-helper);
+    line-height: 1.45;
+}

@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Notifications — Sinday Store</title>
+    <link rel="stylesheet" href="../css/dashboard.css">
+    <link rel="stylesheet" href="../css/responsive.css">
+    <link rel="stylesheet" href="../css/notification.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link rel="stylesheet" href="../../typography.css">
+</head>
+<body>
+    <aside class="sidebar">
+        <a class="brand" href="dashboard.html" aria-label="Sinday Store dashboard"><img src="../img/logo%20(1).png" alt="Sinday Store logo"><span>SINDAY STORE<small>POS Management System</small></span></a>
+        <nav class="sidebar-nav" aria-label="Main navigation">
+            <a class="nav-item" href="dashboard.html"><i class="fa-solid fa-house" aria-hidden="true"></i><span>Dashboard</span></a>
+            <a class="nav-item" href="inventory.html"><i class="fa-solid fa-box-open" aria-hidden="true"></i><span>Inventory</span></a>
+            <a class="nav-item" href="pos.html"><i class="fa-solid fa-cash-register" aria-hidden="true"></i><span>Point of Sales</span></a>
+            <a class="nav-item" href="saleshistory.html"><i class="fa-solid fa-chart-column" aria-hidden="true"></i><span>Sales History</span></a>
+            <a class="nav-item active" href="notification.html" aria-current="page"><i class="fa-regular fa-bell" aria-hidden="true"></i><span>Notifications</span></a>
+        </nav>
+        <div class="profile"><span class="profile-mark" aria-hidden="true"><i class="fa-solid fa-user"></i></span><span class="profile-information"><strong>My Profile</strong><small>User</small></span></div>
+    </aside>
+    <main class="main">
+        <header class="topbar"><div><h1>Notifications</h1><p>Stock updates from your inventory</p></div><div class="header-date"><i class="fa-regular fa-calendar" aria-hidden="true"></i><span data-today></span></div></header>
+        <div class="content">
+            <section class="page-intro"><div><h2>Stock notifications</h2><p>Stock status updates automatically: 50 or less is Low stock, 51–199 is Normal, and 200 or more is High.</p></div></section>
+            <form class="page-toolbar" id="notificationFilters">
+                <div class="field"><label for="statusFilter">Filter by status</label><select id="statusFilter"><option value="">All statuses</option><option value="lowstock">Low stock</option><option value="normal">Normal</option><option value="highstock">High</option></select></div>
+                <span class="result-count" id="notificationCount">0 items</span>
+            </form>
+            <section class="notification-list" id="notificationList" aria-live="polite"><p class="empty-state">No inventory products to show.</p></section>
+        </div>
+    </main>
+    
+<script src="../js/staff-api.js"></script>
+<script>
+    (() => {
+        const list = document.getElementById("notificationList");
+        const filter = document.getElementById("statusFilter");
+        const count = document.getElementById("notificationCount");
+
+        document.querySelector("[data-today]").textContent =
+            new Intl.DateTimeFormat("en-PH", {
+                weekday: "short",
+                year: "numeric",
+                month: "short",
+                day: "numeric"
+            }).format(new Date());
+
+        let products = [];
+
+        function statusFor(product) {
+            const stock = Number(product.stock) || 0;
+
+            if (stock <= 50) {
+                return {
+                    key: "lowstock",
+                    label: "Low stock",
+                    message: "Restock recommended",
+                    icon: "fa-triangle-exclamation"
+                };
+            }
+
+            if (stock >= 200) {
+                return {
+                    key: "highstock",
+                    label: "High",
+                    message: "Stock level is high",
+                    icon: "fa-arrow-trend-up"
+                };
+            }
+
+            return {
+                key: "normal",
+                label: "Normal",
+                message: "Stock level is normal",
+                icon: "fa-circle-check"
+            };
+        }
+
+        function render() {
+            const filtered = products.filter(product => {
+                return !filter.value ||
+                    statusFor(product).key === filter.value;
+            });
+
+            list.replaceChildren();
+
+            filtered.forEach(product => {
+                const status = statusFor(product);
+
+                const item = document.createElement("article");
+                item.className = "notification-item";
+
+                const icon = document.createElement("span");
+                icon.className = `notification-icon ${status.key}`;
+
+                const iconElement = document.createElement("i");
+                iconElement.className = `fa-solid ${status.icon}`;
+                iconElement.setAttribute("aria-hidden", "true");
+                icon.append(iconElement);
+
+                const copy = document.createElement("div");
+                copy.className = "notification-copy";
+
+                const title = document.createElement("strong");
+                title.textContent = product.product_name;
+
+                const description = document.createElement("p");
+                description.textContent =
+                    `${status.message} · ${product.stock} ${product.unit || "units"} · ${status.label}`;
+
+                copy.append(title, description);
+                item.append(icon, copy);
+                list.append(item);
+            });
+
+            count.textContent =
+                `${filtered.length} item${filtered.length === 1 ? "" : "s"}`;
+
+            if (filtered.length === 0) {
+                const message = document.createElement("p");
+                message.className = "empty-state";
+                message.textContent = products.length
+                    ? "No items match this status."
+                    : "No inventory products to show.";
+
+                list.append(message);
+            }
+        }
+
+        async function loadNotifications() {
+            list.innerHTML = '<p class="empty-state">Loading stock notifications...</p>';
+
+            try {
+                const response = await window.sindayStaffApiFetch(
+                    "/api/staff/inventory",
+                    { method: "GET" }
+                );
+
+                const data = await response.json();
+
+                if (!response.ok || !data.success) {
+                    throw new Error(data.message || "Unable to load inventory.");
+                }
+
+                products = (Array.isArray(data.products) ? data.products : [])
+                    .map(product => ({
+                        ...product,
+                        stock: product.stock_quantity
+                    }));
+                render();
+
+            } catch (error) {
+                console.error("Notifications error:", error);
+
+                list.innerHTML =
+                    '<p class="empty-state">Unable to load stock notifications. Please check your staff login.</p>';
+
+                count.textContent = "0 items";
+            }
+        }
+
+        document.getElementById("notificationFilters")
+            .addEventListener("submit", event => event.preventDefault());
+
+        filter.addEventListener("change", render);
+
+        loadNotifications();
+    })();
+</script>
+
+<script src="../js/auth.js"></script>
+<script src="../js/notification-badge.js?v=20261120-stock-status"></script>
+</body>
+</html>
+

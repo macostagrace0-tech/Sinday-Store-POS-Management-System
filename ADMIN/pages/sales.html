@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Sales — Sinday Store</title>
+
+    <link
+        rel="stylesheet"
+        href="../css/sales.css"
+    >
+    <link rel="stylesheet" href="../css/responsive.css">
+
+    <!-- Font Awesome -->
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    >
+    <link rel="stylesheet" href="../../typography.css">
+</head>
+
+<body>
+
+<div class="app-shell">
+
+    <!-- =====================================================
+         SIDEBAR
+    ====================================================== -->
+    <aside class="sidebar">
+
+        <div class="brand">
+
+            <img
+                src="../images/logo%20(1).png"
+                alt="Sinday Store"
+            >
+
+            <span class="brand-name">
+                SINDAY STORE
+                <small>POS Management System</small>
+            </span>
+
+        </div>
+
+
+        <nav class="sidebar-nav">
+
+            <a
+                href="dashboard.html"
+                class="nav-item"
+            >
+                <i class="fa-solid fa-house"></i>
+                <span>Dashboard</span>
+            </a>
+
+
+            <a
+                href="inventory.html"
+                class="nav-item"
+            >
+                <i class="fa-solid fa-box-open"></i>
+                <span>Inventory</span>
+            </a>
+
+
+            <a
+                href="POS.html"
+                class="nav-item"
+            >
+                <i class="fa-solid fa-coins"></i>
+                <span>Point of Sales</span>
+            </a>
+
+
+            <a
+                href="sales.html"
+                class="nav-item active"
+            >
+                <i class="fa-solid fa-chart-column"></i>
+                <span>Sales</span>
+            </a>
+
+
+            <a
+                href="earnings.html"
+                class="nav-item"
+            >
+                <i class="fa-solid fa-sack-dollar"></i>
+                <span>Earnings</span>
+            </a>
+
+
+            <a
+                href="reports.html"
+                class="nav-item"
+            >
+                <i class="fa-solid fa-file-invoice"></i>
+                <span>Reports</span>
+            </a>
+
+            <a href="backup_restore.php" class="nav-item">
+                <i class="fa-solid fa-database" aria-hidden="true"></i>
+                <span>Backup &amp; Restore</span>
+            </a>
+
+        </nav>
+
+
+        <!-- =================================================
+             PROFILE
+        ================================================== -->
+        <div class="profile">
+
+            <span
+                class="profile-mark"
+                aria-hidden="true"
+            >
+                <i class="fa-solid fa-user"></i>
+            </span>
+
+            <div class="profile-information">
+
+                <div class="profile-name">
+                    My Profile
+                </div>
+
+                <div class="profile-role">
+                    Admin
+                </div>
+
+            </div>
+
+        </div>
+
+    </aside>
+
+
+    <!-- =====================================================
+         MAIN
+    ====================================================== -->
+    <main class="main">
+
+        <!-- =================================================
+             HEADER
+        ================================================== -->
+        <header class="topbar">
+
+            <h1>
+                Sales
+            </h1>
+
+        </header>
+
+
+        <!-- =================================================
+             SALES CONTENT
+        ================================================== -->
+        <section class="sales-content">
+            <div class="sales-page-heading">
+                <div>
+                    <h2>Sales overview</h2>
+                    <p>Track store revenue and review transaction activity.</p>
+                </div>
+                <div class="sales-page-actions">
+                    <button class="sales-action" id="exportSales" type="button"><i class="fa-solid fa-file-arrow-down" aria-hidden="true"></i> Export CSV</button>
+                    <button class="sales-action sales-action-primary" id="printSales" type="button"><i class="fa-solid fa-print" aria-hidden="true"></i> Print</button>
+                </div>
+            </div>
+
+            <div class="sales-summary" aria-label="Sales summary">
+                <article class="sales-summary-card">
+                    <span class="sales-summary-icon"><i class="fa-solid fa-peso-sign" aria-hidden="true"></i></span>
+                    <div><p>Total sales</p><strong id="salesTotalValue">₱1,196.00</strong><small>Selected period</small></div>
+                </article>
+                <article class="sales-summary-card">
+                    <span class="sales-summary-icon"><i class="fa-solid fa-receipt" aria-hidden="true"></i></span>
+                    <div><p>Transactions</p><strong id="salesTransactionValue">5</strong><small>Selected period</small></div>
+                </article>
+                <article class="sales-summary-card">
+                    <span class="sales-summary-icon"><i class="fa-solid fa-basket-shopping" aria-hidden="true"></i></span>
+                    <div><p>Items sold</p><strong id="salesItemsValue">25</strong><small>Across all transactions</small></div>
+                </article>
+                <article class="sales-summary-card">
+                    <span class="sales-summary-icon"><i class="fa-solid fa-chart-simple" aria-hidden="true"></i></span>
+                    <div><p>Average sale</p><strong id="salesAverageValue">₱239.20</strong><small>Per transaction</small></div>
+                </article>
+            </div>
+
+            <form class="sales-filter-panel" id="salesFilters">
+                <div class="sales-filter-field">
+                    <label for="salesStartDate">From</label>
+                    <input id="salesStartDate" type="date">
+                </div>
+                <span class="date-separator" aria-hidden="true">to</span>
+                <div class="sales-filter-field">
+                    <label for="salesEndDate">To</label>
+                    <input id="salesEndDate" type="date">
+                </div>
+                <div class="sales-filter-field sales-filter-search">
+                    <label for="salesSearch">Search transactions</label>
+                    <div class="sales-search-input"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i><input id="salesSearch" type="search" placeholder="Transaction ID or cashier"></div>
+                </div>
+                <button class="sales-action sales-action-primary" type="submit"><i class="fa-solid fa-filter" aria-hidden="true"></i> Apply filters</button>
+            </form>
+
+            <section class="card sales-table" aria-labelledby="transactionHeading">
+                <div class="sales-table-heading">
+                    <div><h2 id="transactionHeading">Transaction history</h2><p>Individual sales recorded during the selected period.</p></div>
+                    <span class="sales-result-count" id="salesResultCount">5 transactions</span>
+                </div>
+                <div class="sales-table-scroll">
+                    <table>
+                        <thead><tr><th>Date</th><th>Transaction ID</th><th>Cashier</th><th class="number-cell">Items</th><th class="number-cell">Total</th><th>Status</th><th></th></tr></thead>
+                        <tbody id="salesTableBody">
+                            <tr data-date="2026-03-23"><td>Mar 23, 2026</td><td class="sales-transaction-id">#0012</td><td>Grace</td><td class="number-cell">5</td><td class="number-cell sales-total">₱143.00</td><td><span class="sales-status">Completed</span></td><td><button class="view-details" type="button" aria-label="View details for transaction 0012" data-id="#0012" data-date="Mar 23, 2026" data-cashier="Grace" data-items="5" data-total="₱143.00"><i class="fa-regular fa-eye" aria-hidden="true"></i> Details</button></td></tr>
+                            <tr data-date="2026-03-23"><td>Mar 23, 2026</td><td class="sales-transaction-id">#0013</td><td>Grace</td><td class="number-cell">3</td><td class="number-cell sales-total">₱215.00</td><td><span class="sales-status">Completed</span></td><td><button class="view-details" type="button" aria-label="View details for transaction 0013" data-id="#0013" data-date="Mar 23, 2026" data-cashier="Grace" data-items="3" data-total="₱215.00"><i class="fa-regular fa-eye" aria-hidden="true"></i> Details</button></td></tr>
+                            <tr data-date="2026-03-23"><td>Mar 23, 2026</td><td class="sales-transaction-id">#0014</td><td>Grace</td><td class="number-cell">7</td><td class="number-cell sales-total">₱356.00</td><td><span class="sales-status">Completed</span></td><td><button class="view-details" type="button" aria-label="View details for transaction 0014" data-id="#0014" data-date="Mar 23, 2026" data-cashier="Grace" data-items="7" data-total="₱356.00"><i class="fa-regular fa-eye" aria-hidden="true"></i> Details</button></td></tr>
+                            <tr data-date="2026-03-23"><td>Mar 23, 2026</td><td class="sales-transaction-id">#0015</td><td>Grace</td><td class="number-cell">4</td><td class="number-cell sales-total">₱198.00</td><td><span class="sales-status">Completed</span></td><td><button class="view-details" type="button" aria-label="View details for transaction 0015" data-id="#0015" data-date="Mar 23, 2026" data-cashier="Grace" data-items="4" data-total="₱198.00"><i class="fa-regular fa-eye" aria-hidden="true"></i> Details</button></td></tr>
+                            <tr data-date="2026-03-23"><td>Mar 23, 2026</td><td class="sales-transaction-id">#0016</td><td>Grace</td><td class="number-cell">6</td><td class="number-cell sales-total">₱284.00</td><td><span class="sales-status">Completed</span></td><td><button class="view-details" type="button" aria-label="View details for transaction 0016" data-id="#0016" data-date="Mar 23, 2026" data-cashier="Grace" data-items="6" data-total="₱284.00"><i class="fa-regular fa-eye" aria-hidden="true"></i> Details</button></td></tr>
+                        </tbody>
+                    </table>
+                    <p class="sales-empty-state" id="salesEmptyState" hidden>No transactions match your filters.</p>
+                </div>
+            </section>
+
+            <dialog class="sales-detail-dialog" id="salesDetailDialog" aria-labelledby="receiptTitle">
+                <article class="sales-receipt">
+                    <header class="sales-receipt-brand">
+                        <img src="../images/logo%20(1).png" alt="Sinday Store logo">
+                        <strong>SINDAY STORE</strong>
+                        <span>POS Management System</span>
+                        <h2 id="receiptTitle">Sales Receipt</h2>
+                    </header>
+                    <div class="sales-receipt-meta">
+                        <p><span>Date</span><strong id="receiptDate"></strong></p>
+                        <p><span>Cashier</span><strong id="receiptCashier"></strong></p>
+                        <p><span>Transaction</span><strong id="receiptTransactionId"></strong></p>
+                        <p><span>Status</span><strong id="receiptStatus">Completed</strong></p>
+                    </div>
+                    <div class="sales-receipt-lines">
+                        <table>
+                            <thead><tr><th>Item</th><th>Qty</th><th>Price</th><th>Total</th></tr></thead>
+                            <tbody id="receiptItems"></tbody>
+                        </table>
+                    </div>
+                    <div class="sales-receipt-summary">
+                        <p><span>Subtotal</span><strong id="receiptSubtotal"></strong></p>
+                        <p><span>Discount</span><strong id="receiptDiscount"></strong></p>
+                        <p class="sales-receipt-total"><span>Total</span><strong id="receiptTotal"></strong></p>
+                    </div>
+                    <p class="sales-receipt-thanks">Thank you for shopping at<br>Sinday Store!</p>
+                    <footer class="sales-receipt-actions">
+                        <button class="sales-action" id="closeSalesReceipt" type="button">Close</button>
+                        <button class="sales-action sales-action-primary" id="printSalesReceipt" type="button"><i class="fa-solid fa-print" aria-hidden="true"></i> Print receipt</button>
+                    </footer>
+                </article>
+            </dialog>
+        </section>
+
+    </main>
+
+</div>
+
+<script>
+    const salesFilterForm = document.getElementById('salesFilters');
+    const salesRows = [...document.querySelectorAll('#salesTableBody tr')];
+    const salesSearch = document.getElementById('salesSearch');
+    const salesCount = document.getElementById('salesResultCount');
+    const salesEmpty = document.getElementById('salesEmptyState');
+    const salesDialog = document.getElementById('salesDetailDialog');
+    const currency = new Intl.NumberFormat('en-PH', { style: 'currency', currency: 'PHP', minimumFractionDigits: 2 });
+
+    function filterSales() {
+        const startDate = document.getElementById('salesStartDate').value;
+        const endDate = document.getElementById('salesEndDate').value;
+        const query = salesSearch.value.trim().toLowerCase();
+        const visibleRows = [];
+
+        salesRows.forEach((row) => {
+            const matchesDate = (!startDate || row.dataset.date >= startDate)
+                && (!endDate || row.dataset.date <= endDate);
+            const matchesSearch = !query || row.textContent.toLowerCase().includes(query);
+            const visible = matchesDate && matchesSearch;
+            row.hidden = !visible;
+            if (visible) visibleRows.push(row);
+        });
+
+        const total = visibleRows.reduce((sum, row) => {
+            return sum + Number(row.querySelector('.sales-total').textContent.replace(/[^0-9.]/g, ''));
+        }, 0);
+        const itemCount = visibleRows.reduce((sum, row) => sum + Number(row.querySelector('.number-cell').textContent), 0);
+        document.getElementById('salesTotalValue').textContent = currency.format(total);
+        document.getElementById('salesTransactionValue').textContent = String(visibleRows.length);
+        document.getElementById('salesItemsValue').textContent = itemCount.toLocaleString('en-PH');
+        document.getElementById('salesAverageValue').textContent = currency.format(visibleRows.length ? total / visibleRows.length : 0);
+        salesCount.textContent = `${visibleRows.length} transaction${visibleRows.length === 1 ? '' : 's'}`;
+        salesEmpty.hidden = visibleRows.length > 0;
+    }
+
+    salesFilterForm.addEventListener('submit', (event) => {
+        event.preventDefault();
+        filterSales();
+    });
+    salesSearch.addEventListener('input', filterSales);
+
+    document.getElementById('salesTableBody').addEventListener('click', async (event) => {
+        const button = event.target.closest('.view-details');
+        if (!button) return;
+
+        const store = window.SindayStore;
+        const total = Number(button.dataset.total.replace(/[^0-9.-]/g, '')) || 0;
+        let items = [];
+        const normalizeItems = (value) => {
+            const parsedItems = typeof value === 'string' ? JSON.parse(value) : value;
+            if (!Array.isArray(parsedItems)) throw new Error('Transaction items must be a list.');
+            return parsedItems.map((item) => ({
+                name: String(item.name || 'Product'),
+                quantity: Number(item.quantity) || 0,
+                price: Number(item.price) || 0,
+                total: Number.isFinite(Number(item.subtotal))
+                    ? Number(item.subtotal)
+                    : (Number(item.quantity) || 0) * (Number(item.price) || 0)
+            }));
+        };
+
+        if (button.dataset.lineItems) {
+            try {
+                items = normalizeItems(button.dataset.lineItems);
+            } catch (error) {
+                console.error('Transaction receipt items could not be read.', error);
+                store.makeNotice('Receipt item details could not be loaded.');
+                return;
+            }
+        }
+
+        if (!items.length && button.dataset.saleId) {
+            try {
+                const response = await fetch(
+                    `../../admin_sales.php?sale_id=${encodeURIComponent(button.dataset.saleId)}`,
+                    {
+                        method: 'GET',
+                        credentials: 'same-origin',
+                        cache: 'no-store',
+                        headers: { 'Accept': 'application/json' }
+                    }
+                );
+                const result = await response.json();
+
+                if (!response.ok || !result.success) {
+                    throw new Error(result.message || 'Unable to retrieve receipt items.');
+                }
+
+                items = normalizeItems(result.line_items);
+            } catch (error) {
+                console.error('Transaction receipt items could not be loaded.', error);
+                store.makeNotice(error.message || 'Receipt item details could not be loaded.');
+                return;
+            }
+        }
+
+        const date = button.dataset.timestamp ? new Date(button.dataset.timestamp) : null;
+        document.getElementById('receiptDate').textContent = !date || Number.isNaN(date.getTime())
+            ? button.dataset.date || 'Unavailable'
+            : new Intl.DateTimeFormat('en-PH', {
+                year: 'numeric',
+                month: 'short',
+                day: 'numeric',
+                hour: 'numeric',
+                minute: '2-digit'
+            }).format(date);
+        document.getElementById('receiptCashier').textContent = button.dataset.cashier || 'Cashier';
+        document.getElementById('receiptTransactionId').textContent = button.dataset.id;
+
+        const receiptItems = document.getElementById('receiptItems');
+        receiptItems.replaceChildren();
+        if (items.length) {
+            items.forEach((item) => {
+                const row = document.createElement('tr');
+                [item.name, String(item.quantity), currency.format(item.price), currency.format(item.total)]
+                    .forEach((value) => {
+                        const cell = document.createElement('td');
+                        cell.textContent = value;
+                        row.append(cell);
+                    });
+                receiptItems.append(row);
+            });
+        } else {
+            const row = document.createElement('tr');
+            const cell = document.createElement('td');
+            cell.colSpan = 4;
+            cell.textContent = `Product-level details are unavailable (${button.dataset.items || '0'} items).`;
+            row.append(cell);
+            receiptItems.append(row);
+        }
+
+        const subtotal = items.length
+            ? items.reduce((sum, item) => sum + item.total, 0)
+            : total;
+        const discount = Number(button.dataset.discount) || 0;
+        document.getElementById('receiptSubtotal').textContent = currency.format(subtotal);
+        document.getElementById('receiptDiscount').textContent = currency.format(discount);
+        document.getElementById('receiptTotal').textContent = currency.format(total);
+        salesDialog.showModal();
+    });
+
+    document.getElementById('closeSalesReceipt').addEventListener('click', () => salesDialog.close());
+    document.getElementById('printSalesReceipt').addEventListener('click', () => {
+        document.body.classList.add('printing-receipt');
+        window.print();
+    });
+    window.addEventListener('afterprint', () => document.body.classList.remove('printing-receipt'));
+    salesDialog.addEventListener('click', (event) => {
+        if (event.target === salesDialog) salesDialog.close();
+    });
+    document.getElementById('printSales').addEventListener('click', () => window.print());
+
+    document.getElementById('exportSales').addEventListener('click', () => {
+        const headers = ['Date', 'Transaction ID', 'Cashier', 'Items', 'Total', 'Status'];
+        const rows = salesRows.filter((row) => !row.hidden).map((row) => [
+            ...[0, 1, 2, 3, 4, 5].map((index) => row.cells[index].textContent.trim()),
+        ]);
+        const csv = [headers, ...rows]
+            .map((row) => row.map((value) => `"${value.replaceAll('"', '""')}"`).join(','))
+            .join('\r\n');
+        const url = URL.createObjectURL(new Blob(['\ufeff', csv], { type: 'text/csv;charset=utf-8' }));
+        const link = document.createElement('a');
+        link.href = url;
+        link.download = 'sinday-store-sales.csv';
+        link.click();
+        URL.revokeObjectURL(url);
+    });
+
+    filterSales();
+</script>
+
+<script src="../js/store-data.js"></script>
+<script src="../js/sales.js?v=20261201-receipt-details"></script>
+<script src="../js/auth.js"></script>
+</body>
+</html>

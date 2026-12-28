@@ -1,0 +1,113 @@
+/* Notifications page layout, aligned with the Admin Inventory gutters. */
+.main > .topbar {
+    padding-right: 28px;
+    padding-left: 28px;
+}
+
+.main > .content {
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    padding: 26px 28px 36px;
+}
+
+.main > .content > .page-intro {
+    margin: 2px 0 18px;
+}
+
+.main > .content > #notificationFilters {
+    display: grid;
+    width: 100%;
+    grid-template-columns: minmax(220px, 0.55fr) minmax(0, 1fr);
+    align-items: end;
+    gap: 12px;
+    margin: 0 0 20px;
+}
+
+.main > .content > #notificationFilters .field {
+    min-width: 0;
+}
+
+.main > .content > #notificationFilters .field select {
+    width: 100%;
+    min-width: 0;
+}
+
+.main > .content > #notificationFilters .result-count {
+    justify-self: end;
+    white-space: nowrap;
+}
+
+.main > .content > .notification-list {
+    width: 100%;
+    min-width: 0;
+}
+
+.main > .content > .notification-list > .notification-item {
+    width: 100%;
+    min-width: 0;
+}
+
+.main > .content > .notification-list .notification-copy {
+    min-width: 0;
+}
+
+@media (max-width: 1200px) {
+    .main > .topbar {
+        padding-right: 20px;
+        padding-left: 20px;
+    }
+
+    .main > .content {
+        padding-right: 20px;
+        padding-left: 20px;
+    }
+}
+
+@media (max-width: 650px) {
+    .main > .topbar {
+        padding-right: 28px;
+        padding-left: 28px;
+    }
+
+    .main > .content {
+        padding: 20px 20px 28px;
+    }
+
+    .main > .content > #notificationFilters {
+        grid-template-columns: minmax(0, 1fr) auto;
+        gap: 10px;
+        padding: 12px;
+    }
+}
+
+@media (max-width: 600px) {
+    .main > .topbar {
+        padding-right: 14px;
+        padding-left: 14px;
+    }
+
+    .main > .content {
+        padding-right: 12px;
+        padding-left: 12px;
+    }
+
+    .main > .content > #notificationFilters {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .main > .content > #notificationFilters .result-count {
+        justify-self: start;
+    }
+
+    .main > .content > .notification-list > .notification-item {
+        padding: 12px;
+    }
+}
+
+@media (max-width: 380px) {
+    .main > .content {
+        padding-right: 10px;
+        padding-left: 10px;
+    }
+}

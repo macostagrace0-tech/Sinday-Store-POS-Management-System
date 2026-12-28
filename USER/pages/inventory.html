@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inventory — Sinday Store</title>
+    <link rel="stylesheet" href="../css/dashboard.css">
+    <link rel="stylesheet" href="../css/responsive.css">
+    <link rel="stylesheet" href="../css/inventory.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link rel="stylesheet" href="../../typography.css">
+</head>
+<body>
+    <aside class="sidebar">
+        <a class="brand" href="dashboard.html" aria-label="Sinday Store dashboard"><img src="../img/logo%20(1).png" alt="Sinday Store logo"><span>SINDAY STORE<small>POS Management System</small></span></a>
+        <nav class="sidebar-nav" aria-label="Main navigation">
+            <a class="nav-item" href="dashboard.html"><i class="fa-solid fa-house" aria-hidden="true"></i><span>Dashboard</span></a>
+            <a class="nav-item active" href="inventory.html" aria-current="page"><i class="fa-solid fa-box-open" aria-hidden="true"></i><span>Inventory</span></a>
+            <a class="nav-item" href="pos.html"><i class="fa-solid fa-cash-register" aria-hidden="true"></i><span>Point of Sales</span></a>
+            <a class="nav-item" href="saleshistory.html"><i class="fa-solid fa-chart-column" aria-hidden="true"></i><span>Sales History</span></a>
+            <a class="nav-item" href="notification.html"><i class="fa-regular fa-bell" aria-hidden="true"></i><span>Notifications</span></a>
+        </nav>
+        <div class="profile"><span class="profile-mark" aria-hidden="true"><i class="fa-solid fa-user"></i></span><span class="profile-information"><strong>My Profile</strong><small>User</small></span></div>
+    </aside>
+    <main class="main">
+        <header class="topbar"><div><h1>Inventory</h1><p>Browse products and check current stock</p></div><div class="header-date"><i class="fa-regular fa-calendar" aria-hidden="true"></i><span data-today></span></div></header>
+        <div class="content">
+            <section class="page-intro"><div><h2>Product inventory</h2><p>Stock status updates automatically from the current quantity.</p></div></section>
+            <form class="page-toolbar" id="inventoryFilters">
+                <div class="field"><label for="inventorySearch">Search products</label><input id="inventorySearch" type="search" placeholder="Name or category"></div>
+                <div class="field"><label for="inventoryCategory">Category</label><select id="inventoryCategory"><option value="">All categories</option></select></div>
+            </form>
+            <section class="data-panel" aria-labelledby="inventoryHeading">
+                <div class="data-panel-heading"><h2 id="inventoryHeading">Products</h2><span class="result-count" id="inventoryCount">0 products</span></div>
+                <div class="table-scroll"><table class="data-table">
+                    <thead><tr><th>Product</th><th>Category</th><th>Price</th><th>Stock</th><th>Status</th></tr></thead>
+                    <tbody id="inventoryTableBody"></tbody>
+                </table></div>
+                <p class="empty-state" id="inventoryEmpty" hidden></p>
+            </section>
+        </div>
+    </main>
+<script src="../js/staff-api.js"></script>
+<script src="../js/inventory.js"></script>
+<script src="../js/auth.js"></script>
+
+<script src="../js/notification-badge.js?v=20261120-stock-status"></script>
+</body>
+</html>
+
+    

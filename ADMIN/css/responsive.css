@@ -1,0 +1,348 @@
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html,
+body {
+    max-width: 100%;
+}
+
+body {
+    overflow-x: hidden;
+}
+
+img,
+svg,
+video,
+canvas {
+    max-width: 100%;
+}
+
+@media (max-width: 900px) {
+    .sidebar {
+        width: 76px;
+    }
+
+    .brand {
+        height: 72px;
+        justify-content: center;
+        padding: 8px;
+    }
+
+    .brand img {
+        width: 46px;
+        height: 46px;
+        max-width: 100%;
+        transform: none;
+    }
+
+    .brand-name,
+    .profile-information,
+    .profile > div {
+        display: none;
+    }
+
+    .sidebar-nav {
+        gap: 8px;
+        padding: 8px 10px;
+    }
+
+    .nav-item {
+        width: 56px;
+        min-width: 0;
+        justify-content: center;
+        gap: 0;
+        padding: 0;
+    }
+
+    .nav-item span {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip: rect(0, 0, 0, 0);
+        white-space: nowrap;
+    }
+
+    .profile {
+        justify-content: center;
+        padding: 10px;
+    }
+
+    .main {
+        min-width: 0;
+        margin-left: 76px;
+    }
+
+    .topbar {
+        left: 76px;
+        min-width: 0;
+    }
+
+    .content,
+    .inventory-content,
+    .sales-content,
+    .earnings-content,
+    .reports-content,
+    .pos-content {
+        min-width: 0;
+        max-width: 100%;
+    }
+
+    .inventory-table,
+    .sales-table,
+    .sales-panel,
+    .report-table,
+    .table-scroll {
+        max-width: 100%;
+    }
+
+    .inventory-table,
+    .sales-table,
+    .table-scroll {
+        overflow-x: auto;
+        overscroll-behavior-x: contain;
+    }
+
+    .summary-grid,
+    .dashboard-grid,
+    .analytics-grid,
+    .earning-main,
+    .pos-layout {
+        min-width: 0;
+    }
+
+    .panel,
+    .card,
+    .summary-card {
+        min-width: 0;
+    }
+}
+
+@media (max-width: 650px) {
+    body {
+        height: auto;
+        min-height: 100svh;
+        overflow-y: auto;
+    }
+
+    .sidebar {
+        position: relative;
+        inset: auto;
+        width: 100%;
+        height: auto;
+        min-height: 0;
+    }
+
+    .brand {
+        width: 100%;
+        height: auto;
+        min-height: 64px;
+        justify-content: flex-start;
+        gap: 9px;
+        padding: 8px 14px;
+    }
+
+    .brand img {
+        width: 44px;
+        height: 44px;
+        flex: 0 0 44px;
+    }
+
+    .brand-name {
+        display: flex;
+        min-width: 0;
+        overflow: hidden;
+        font-size: 14px;
+        text-overflow: ellipsis;
+    }
+
+    .brand-name small {
+        font-size: 9px;
+    }
+
+    .sidebar-nav {
+        width: 100%;
+        flex-direction: row;
+        gap: 5px;
+        overflow-x: auto;
+        padding: 0 8px 8px;
+        overscroll-behavior-x: contain;
+    }
+
+    .nav-item {
+        position: static;
+        width: auto;
+        min-width: max-content;
+        height: 38px;
+        min-height: 38px;
+        flex: 0 0 auto;
+        justify-content: flex-start;
+        gap: 7px;
+        padding: 0 10px;
+        font-size: 11px;
+    }
+
+    .nav-item i {
+        width: auto;
+        min-width: 0;
+        font-size: 14px;
+    }
+
+    .nav-item span {
+        position: static;
+        width: auto;
+        height: auto;
+        overflow: visible;
+        clip: auto;
+        white-space: nowrap;
+    }
+
+    .profile {
+        display: none;
+    }
+
+    .main {
+        width: 100%;
+        height: auto;
+        min-height: 100vh;
+        margin: 0;
+        overflow: visible;
+    }
+
+    .topbar {
+        position: sticky;
+        top: 0;
+        left: auto;
+        right: auto;
+        width: 100%;
+        height: auto;
+        min-height: 64px;
+        flex-wrap: wrap;
+        gap: 8px;
+        padding: 10px 14px;
+    }
+
+    .topbar h1 {
+        max-width: 100%;
+        font-size: clamp(19px, 6vw, 25px);
+        line-height: 1.2;
+        overflow-wrap: anywhere;
+    }
+
+    .content,
+    .inventory-content,
+    .sales-content,
+    .earnings-content,
+    .reports-content {
+        width: 100%;
+        padding: 20px 14px 28px;
+    }
+
+    .pos-content {
+        display: grid;
+        height: auto;
+        min-height: 0;
+        grid-template-columns: minmax(0, 1fr);
+        gap: 14px;
+        overflow: visible;
+        padding: 18px 12px 22px;
+    }
+
+    .pos-left {
+        width: 100%;
+        height: auto;
+        min-height: 420px;
+        overflow: visible;
+    }
+
+    .cart {
+        width: 100%;
+        height: auto;
+        min-height: 360px;
+    }
+
+    .search-section,
+    .inventory-filters,
+    .filter-panel,
+    .sales-tools {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .search-section,
+    .sales-tools {
+        align-items: stretch;
+    }
+
+    .inventory-header,
+    .product-row {
+        min-width: 760px;
+    }
+
+    .inventory-table,
+    .sales-table,
+    .table-wrap,
+    .table-scroll {
+        width: 100%;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    .filter-search,
+    .generate-button {
+        grid-column: auto;
+    }
+
+    .chart-wrap,
+    .chart-area,
+    .chart-container {
+        min-width: 0;
+        max-width: 100%;
+    }
+
+    input,
+    select,
+    textarea,
+    button {
+        max-width: 100%;
+    }
+
+    .page-heading,
+    .sales-page-heading,
+    .sales-table-heading,
+    .panel-heading {
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+}
+
+@media (max-width: 380px) {
+    .sidebar-nav {
+        gap: 3px;
+        padding-right: 6px;
+        padding-left: 6px;
+    }
+
+    .nav-item {
+        gap: 5px;
+        padding: 0 8px;
+        font-size: 10px;
+    }
+
+    .content,
+    .inventory-content,
+    .sales-content,
+    .earnings-content,
+    .reports-content {
+        padding-right: 10px;
+        padding-left: 10px;
+    }
+
+    .summary-grid,
+    .summary-cards,
+    .kpi-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}

@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Earnings — Sinday Store</title>
+
+    <link
+        rel="stylesheet"
+        href="../css/earnings.css"
+    >
+    <link rel="stylesheet" href="../css/responsive.css">
+
+    <!-- Font Awesome -->
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    >
+    <link rel="stylesheet" href="../../typography.css">
+</head>
+
+<body>
+
+<div class="app-shell">
+
+
+    <!-- =====================================================
+         SIDEBAR
+    ====================================================== -->
+
+    <aside class="sidebar">
+
+
+        <!-- BRAND -->
+
+        <div class="brand">
+
+            <img
+                src="../images/logo%20(1).png"
+                alt="Sinday Store"
+            >
+
+            <span class="brand-name">
+
+                SINDAY STORE
+
+                <small>
+                    POS Management System
+                </small>
+
+            </span>
+
+        </div>
+
+
+        <!-- NAVIGATION -->
+
+        <nav class="sidebar-nav">
+
+
+            <a
+                href="dashboard.html"
+                class="nav-item"
+            >
+
+                <i class="fa-solid fa-house"></i>
+
+                <span>
+                    Dashboard
+                </span>
+
+            </a>
+
+
+            <a
+                href="inventory.html"
+                class="nav-item"
+            >
+
+                <i class="fa-solid fa-box-open"></i>
+
+                <span>
+                    Inventory
+                </span>
+
+            </a>
+
+
+            <a
+                href="POS.html"
+                class="nav-item"
+            >
+
+                <i class="fa-solid fa-coins"></i>
+
+                <span>
+                    Point of Sales
+                </span>
+
+            </a>
+
+
+            <a
+                href="sales.html"
+                class="nav-item"
+            >
+
+                <i class="fa-solid fa-chart-column"></i>
+
+                <span>
+                    Sales
+                </span>
+
+            </a>
+
+
+            <a
+                href="earnings.html"
+                class="nav-item active"
+            >
+
+                <i class="fa-solid fa-sack-dollar"></i>
+
+                <span>
+                    Earnings
+                </span>
+
+            </a>
+
+
+            <a
+                href="reports.html"
+                class="nav-item"
+            >
+
+                <i class="fa-solid fa-file-invoice"></i>
+
+                <span>
+                    Reports
+                </span>
+
+            </a>
+
+            <a href="backup_restore.php" class="nav-item">
+                <i class="fa-solid fa-database" aria-hidden="true"></i>
+                <span>Backup &amp; Restore</span>
+            </a>
+
+
+        </nav>
+
+
+        <!-- PROFILE -->
+
+        <div class="profile">
+
+            <span
+                class="profile-mark"
+                aria-hidden="true"
+            >
+
+                <i class="fa-solid fa-user"></i>
+
+            </span>
+
+
+            <div class="profile-information">
+
+                <div class="profile-name">
+                    My Profile
+                </div>
+
+                <div class="profile-role">
+                    Admin
+                </div>
+
+            </div>
+
+        </div>
+
+
+    </aside>
+
+
+
+    <!-- =====================================================
+         MAIN
+    ====================================================== -->
+
+    <main class="main">
+
+
+        <!-- HEADER -->
+
+        <header class="topbar">
+
+            <h1>
+                Earnings
+            </h1>
+
+
+            <div class="earnings-controls">
+
+                <select class="month">
+
+                    <option>
+                        May 2026
+                    </option>
+
+                </select>
+
+
+                <button
+                    class="calendar"
+                    type="button"
+                >
+
+                    <i class="fa-regular fa-calendar"></i>
+
+                </button>
+
+            </div>
+
+        </header>
+
+
+
+        <!-- =================================================
+             EARNINGS CONTENT
+        ================================================== -->
+
+        <section class="earnings-content">
+
+            <div class="earnings-heading">
+                <div>
+                    <p class="section-eyebrow">STORE PERFORMANCE</p>
+                    <h2>Earnings Overview</h2>
+                    <p>Monitor revenue, product mix, and recent transactions.</p>
+                </div>
+            </div>
+
+            <div class="earning-kpis">
+                <article class="earning-kpi">
+                    <span class="icon-circle"><i class="fa-solid fa-sun"></i></span>
+                    <div class="kpi-copy">
+                        <p class="label">Today's Earnings</p>
+                        <p class="big">₱4,850.00</p>
+                        <p class="delta"><i class="fa-solid fa-arrow-trend-up"></i> 12.5% from yesterday</p>
+                    </div>
+                </article>
+
+                <article class="earning-kpi">
+                    <span class="icon-circle"><i class="fa-solid fa-calendar-week"></i></span>
+                    <div class="kpi-copy">
+                        <p class="label">This Week</p>
+                        <p class="big">₱28,450.00</p>
+                        <p class="delta"><i class="fa-solid fa-arrow-trend-up"></i> 8.2% from last week</p>
+                    </div>
+                </article>
+
+                <article class="earning-kpi">
+                    <span class="icon-circle"><i class="fa-solid fa-calendar-days"></i></span>
+                    <div class="kpi-copy">
+                        <p class="label">This Month</p>
+                        <p class="big">₱98,750.00</p>
+                        <p class="delta"><i class="fa-solid fa-arrow-trend-up"></i> 15.4% from last month</p>
+                    </div>
+                </article>
+
+                <article class="earning-kpi">
+                    <span class="icon-circle"><i class="fa-solid fa-receipt"></i></span>
+                    <div class="kpi-copy">
+                        <p class="label">Total Transaction</p>
+                        <p class="big">1,248</p>
+                        <p class="delta neutral">Transactions this month</p>
+                    </div>
+                </article>
+            </div>
+
+
+            <div class="earning-main">
+                <section class="card earning-chart" aria-labelledby="chart-title">
+                    <div class="chart-heading">
+                        <div>
+                            <h3 id="chart-title">Earnings Overview</h3>
+                            <p>Track your store earnings over time</p>
+                        </div>
+                        <div class="chart-filters" role="group" aria-label="Chart period">
+                            <button type="button" class="period-button" data-period="today" aria-pressed="false">Today</button>
+                            <button type="button" class="period-button" data-period="week" aria-pressed="false">This Week</button>
+                            <button type="button" class="period-button active" data-period="month" aria-pressed="true">This Month</button>
+                            <button type="button" class="period-button" data-period="custom" aria-pressed="false">Custom</button>
+                        </div>
+                    </div>
+
+                    <div class="custom-range" hidden>
+                        <label>From <input type="date" data-range-start value="2026-03-16"></label>
+                        <label>To <input type="date" data-range-end value="2026-03-23"></label>
+                    </div>
+
+                    <div class="chart-frame">
+                        <svg class="earnings-chart-svg" viewBox="0 0 900 280" role="img" aria-label="Monthly earnings trend">
+                            <defs>
+                                <linearGradient id="earnings-area" x1="0" x2="0" y1="0" y2="1">
+                                    <stop offset="0%" stop-color="#28784e" stop-opacity="0.2"></stop>
+                                    <stop offset="100%" stop-color="#28784e" stop-opacity="0.01"></stop>
+                                </linearGradient>
+                            </defs>
+                            <g class="chart-grid" data-grid></g>
+                            <path class="chart-area" data-area></path>
+                            <path class="chart-line" data-line></path>
+                            <g data-points></g>
+                            <g class="chart-x-labels" data-x-labels></g>
+                        </svg>
+                    </div>
+                </section>
+
+                <section class="card earning-breakdown" aria-labelledby="breakdown-title">
+                    <div class="panel-heading">
+                        <div>
+                            <h3 id="breakdown-title">Earnings Breakdown</h3>
+                            <p>By product category</p>
+                        </div>
+                        <span class="breakdown-period">This month</span>
+                    </div>
+
+                    <div class="category-list">
+                        <div class="category-row"><div class="category-meta"><span>Beverages</span><b>₱25,450 <small>25.8%</small></b></div><div class="progress-track"><span style="width: 25.8%"></span></div></div>
+                        <div class="category-row"><div class="category-meta"><span>Biscuits</span><b>₱18,200 <small>18.4%</small></b></div><div class="progress-track"><span style="width: 18.4%"></span></div></div>
+                        <div class="category-row"><div class="category-meta"><span>Canned Goods</span><b>₱13,500 <small>13.7%</small></b></div><div class="progress-track"><span style="width: 13.7%"></span></div></div>
+                        <div class="category-row"><div class="category-meta"><span>Instant Noodles</span><b>₱12,800 <small>13.0%</small></b></div><div class="progress-track"><span style="width: 13%"></span></div></div>
+                        <div class="category-row"><div class="category-meta"><span>Coffee</span><b>₱10,400 <small>10.5%</small></b></div><div class="progress-track"><span style="width: 10.5%"></span></div></div>
+                        <div class="category-row"><div class="category-meta"><span>Personal Care</span><b>₱8,200 <small>8.3%</small></b></div><div class="progress-track"><span style="width: 8.3%"></span></div></div>
+                        <div class="category-row"><div class="category-meta"><span>Household</span><b>₱6,100 <small>6.2%</small></b></div><div class="progress-track"><span style="width: 6.2%"></span></div></div>
+                        <div class="category-row"><div class="category-meta"><span>Other</span><b>₱4,100 <small>4.1%</small></b></div><div class="progress-track"><span style="width: 4.1%"></span></div></div>
+                    </div>
+
+                    <div class="breakdown-total"><span>Total earnings</span><b>₱98,750.00</b></div>
+                </section>
+            </div>
+
+            <section class="card products-panel" aria-labelledby="products-title">
+                <div class="panel-heading">
+                    <div>
+                        <h3 id="products-title">Top Performing Products</h3>
+                        <p>Best sellers this month</p>
+                    </div>
+                    <span class="panel-note">Ranked by revenue</span>
+                </div>
+                <div class="product-list">
+                    <article class="product-item">
+                        <span class="product-image"><i class="fa-solid fa-bottle-water"></i></span>
+                        <span class="product-info"><b>Coca-Cola 1.5L</b><small>286 units sold</small></span>
+                        <b class="product-revenue">₱12,870</b>
+                    </article>
+                    <article class="product-item">
+                        <span class="product-image biscuit"><i class="fa-solid fa-cookie-bite"></i></span>
+                        <span class="product-info"><b>SkyFlakes Cracker</b><small>342 units sold</small></span>
+                        <b class="product-revenue">₱10,260</b>
+                    </article>
+                    <article class="product-item">
+                        <span class="product-image canned"><i class="fa-solid fa-fish"></i></span>
+                        <span class="product-info"><b>Century Tuna</b><small>198 units sold</small></span>
+                        <b class="product-revenue">₱9,900</b>
+                    </article>
+                    <article class="product-item">
+                        <span class="product-image care"><i class="fa-solid fa-pump-soap"></i></span>
+                        <span class="product-info"><b>Safeguard</b><small>174 units sold</small></span>
+                        <b class="product-revenue">₱8,700</b>
+                    </article>
+                    <article class="product-item">
+                        <span class="product-image snack"><i class="fa-solid fa-bag-shopping"></i></span>
+                        <span class="product-info"><b>Piattos</b><small>251 units sold</small></span>
+                        <b class="product-revenue">₱7,530</b>
+                    </article>
+                </div>
+            </section>
+
+            <section class="card recent-panel" aria-labelledby="recent-title">
+                <div class="panel-heading">
+                    <div>
+                        <h3 id="recent-title">Recent Earnings</h3>
+                        <p>Latest completed transactions</p>
+                    </div>
+                    <span class="panel-note">5 transactions</span>
+                </div>
+                <div class="recent-table-wrap">
+                    <table class="recent-table">
+                        <thead><tr><th>Date</th><th>Transaction ID</th><th>Cashier</th><th>Amount</th></tr></thead>
+                        <tbody>
+                            <tr><td>Mar 23, 2026</td><td>#0016</td><td>Grace</td><td>₱284.00</td></tr>
+                            <tr><td>Mar 23, 2026</td><td>#0015</td><td>Grace</td><td>₱198.00</td></tr>
+                            <tr><td>Mar 23, 2026</td><td>#0014</td><td>Grace</td><td>₱356.00</td></tr>
+                            <tr><td>Mar 23, 2026</td><td>#0013</td><td>Grace</td><td>₱215.00</td></tr>
+                            <tr><td>Mar 23, 2026</td><td>#0012</td><td>Grace</td><td>₱143.00</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <script>
+                
+            </script>
+
+
+        </section>
+
+
+    </main>
+
+
+</div>
+
+<script src="../js/store-data.js"></script>
+<script src="../js/earnings.js"></script>
+<script src="../js/auth.js"></script>
+</body>
+</html>

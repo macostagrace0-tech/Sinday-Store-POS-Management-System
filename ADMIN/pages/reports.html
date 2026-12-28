@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Reports — Sinday Store</title>
+
+    <link
+        rel="stylesheet"href="../css/reports.css"
+    >
+    <link rel="stylesheet" href="../css/responsive.css">
+
+    <!-- Font Awesome -->
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    >
+    <link rel="stylesheet" href="../../typography.css">
+</head>
+
+<body>
+
+<div class="app-shell">
+
+
+    <!-- =====================================================
+         SIDEBAR
+    ====================================================== -->
+
+    <aside class="sidebar">
+
+
+        <!-- BRAND -->
+
+        <div class="brand">
+
+            <img
+                src="../images/logo%20(1).png"
+                alt="Sinday Store"
+            >
+
+            <span class="brand-name">
+
+                SINDAY STORE
+
+                <small>
+                    POS Management System
+                </small>
+
+            </span>
+
+        </div>
+
+
+        <!-- NAVIGATION -->
+
+        <nav class="sidebar-nav">
+
+
+            <a
+                href="dashboard.html"
+                class="nav-item"
+            >
+
+                <i class="fa-solid fa-house"></i>
+
+                <span>
+                    Dashboard
+                </span>
+
+            </a>
+
+
+            <a
+                href="inventory.html"
+                class="nav-item"
+            >
+
+                <i class="fa-solid fa-box-open"></i>
+
+                <span>
+                    Inventory
+                </span>
+
+            </a>
+
+
+            <a
+                href="POS.html"
+                class="nav-item"
+            >
+
+                <i class="fa-solid fa-coins"></i>
+
+                <span>
+                    Point of Sales
+                </span>
+
+            </a>
+
+
+            <a
+                href="sales.html"
+                class="nav-item"
+            >
+
+                <i class="fa-solid fa-chart-column"></i>
+
+                <span>
+                    Sales
+                </span>
+
+            </a>
+
+
+            <a
+                href="earnings.html"
+                class="nav-item"
+            >
+
+                <i class="fa-solid fa-sack-dollar"></i>
+
+                <span>
+                    Earnings
+                </span>
+
+            </a>
+
+
+            <a
+                href="reports.html"
+                class="nav-item active"
+            >
+
+                <i class="fa-solid fa-file-invoice"></i>
+
+                <span>
+                    Reports
+                </span>
+
+            </a>
+
+            <a href="backup_restore.php" class="nav-item">
+                <i class="fa-solid fa-database" aria-hidden="true"></i>
+                <span>Backup &amp; Restore</span>
+            </a>
+
+
+        </nav>
+
+
+        <!-- PROFILE -->
+
+        <div class="profile">
+
+            <span
+                class="profile-mark"
+                aria-hidden="true"
+            >
+
+                <i class="fa-solid fa-user"></i>
+
+            </span>
+
+
+            <div>
+
+                <div class="profile-name">
+                    My Profile
+                </div>
+
+                <div class="profile-role">
+                    Admin
+                </div>
+
+            </div>
+
+        </div>
+
+
+    </aside>
+
+
+
+    <!-- =====================================================
+         MAIN
+    ====================================================== -->
+
+    <main class="main">
+
+
+        <!-- HEADER -->
+
+        <header class="topbar">
+
+            <h1>
+                Reports
+            </h1>
+
+        </header>
+
+
+
+        <!-- =================================================
+             REPORTS CONTENT
+        ================================================== -->
+
+        <section class="reports-content">
+            <nav class="report-tabs" aria-label="Report sections">
+                <button class="report-tab active" type="button" data-report="sales" aria-pressed="true" aria-current="page"><i class="fa-solid fa-chart-line" aria-hidden="true"></i> Sales Report</button>
+                <button class="report-tab" type="button" data-report="inventory" aria-pressed="false"><i class="fa-solid fa-boxes-stacked" aria-hidden="true"></i> Inventory Report</button>
+                <button class="report-tab" type="button" data-report="best-selling" aria-pressed="false"><i class="fa-solid fa-ranking-star" aria-hidden="true"></i> Best-Selling Product</button>
+            </nav>
+
+            <form class="filter-panel" id="reportFilters">
+                <div class="filter-field"><label for="reportType">Report</label><select id="reportType" name="reportType"><option value="sales">Sales Report</option><option value="inventory">Inventory Report</option><option value="best-selling">Best-Selling Product</option></select></div>
+                <div class="filter-field" data-sales-filter><label for="startDate">Start date</label><input id="startDate" name="startDate" type="date"></div>
+                <div class="filter-field" data-sales-filter><label for="endDate">End date</label><input id="endDate" name="endDate" type="date"></div>
+                <div class="filter-field"><label for="categoryFilter">Category</label><select id="categoryFilter" name="category"><option value="">All categories</option><option>Beverages</option><option>Snacks</option><option>Canned Goods</option><option>Instant Noodles</option><option>Personal Care</option><option>Laundry</option><option>School Supplies</option><option>Condiments</option><option>Biscuits</option><option>Household Items</option></select></div>
+                <div class="filter-field filter-search"><label for="productSearch">Search</label><div class="search-input"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i><input id="productSearch" name="search" type="search" placeholder="Product, cashier or ID"></div></div>
+                <button class="button button-primary generate-button" type="submit"><i class="fa-solid fa-sliders" aria-hidden="true"></i> Generate report</button>
+            </form>
+            <p class="report-status" id="reportStatus" role="status" aria-live="polite" hidden></p>
+
+            <section class="summary-grid" aria-label="Sales overview" data-report-view="sales">
+                <article class="summary-card"><span class="summary-icon"><i class="fa-solid fa-chart-line" aria-hidden="true"></i></span><div class="summary-copy"><p>Total sales</p><strong>₱125,450.00</strong><small><i class="fa-solid fa-arrow-trend-up" aria-hidden="true"></i> 12.5% <span>from last month</span></small></div></article>
+                <article class="summary-card"><span class="summary-icon"><i class="fa-solid fa-sack-dollar" aria-hidden="true"></i></span><div class="summary-copy"><p>Total earnings</p><strong>₱98,750.00</strong><small><i class="fa-solid fa-arrow-trend-up" aria-hidden="true"></i> 8.4% <span>from last month</span></small></div></article>
+                <article class="summary-card"><span class="summary-icon"><i class="fa-solid fa-boxes-stacked" aria-hidden="true"></i></span><div class="summary-copy"><p>Items sold</p><strong>1,248</strong><small><i class="fa-solid fa-arrow-trend-up" aria-hidden="true"></i> 15.2% <span>from last month</span></small></div></article>
+                <article class="summary-card"><span class="summary-icon"><i class="fa-solid fa-receipt" aria-hidden="true"></i></span><div class="summary-copy"><p>Transactions</p><strong>356</strong><small><i class="fa-solid fa-arrow-trend-up" aria-hidden="true"></i> 10.8% <span>from last month</span></small></div></article>
+            </section>
+
+            <section class="analytics-grid" aria-label="Sales analytics" data-report-view="sales">
+                <article class="panel sales-panel">
+                    <div class="panel-heading"><div><h2>Sales Performance</h2><p>Monitor your store's sales and earnings over time.</p></div><span class="period-label"><i class="fa-regular fa-calendar" aria-hidden="true"></i> Oct 1–4, 2026</span></div>
+                    <div class="chart-legend" aria-label="Chart legend"><span><i class="legend-dot sales-dot"></i> Sales</span><span><i class="legend-dot earnings-dot"></i> Earnings</span><span><i class="legend-dot transactions-dot"></i> Transactions</span></div>
+                    <div class="chart-wrap"><svg class="sales-chart" viewBox="0 0 800 300" role="img" aria-labelledby="chart-title chart-description" preserveAspectRatio="none">
+                        <title id="chart-title">Sales, earnings and transaction activity</title><desc id="chart-description">Daily sales and earnings in pesos with transaction counts for October 1 through 4, 2026.</desc>
+                        <g class="chart-grid"><line x1="62" y1="32" x2="760" y2="32"/><line x1="62" y1="85" x2="760" y2="85"/><line x1="62" y1="138" x2="760" y2="138"/><line x1="62" y1="191" x2="760" y2="191"/><line x1="62" y1="244" x2="760" y2="244"/></g>
+                        <g class="chart-axis-labels"><text x="52" y="36" text-anchor="end">₱20k</text><text x="52" y="89" text-anchor="end">₱15k</text><text x="52" y="142" text-anchor="end">₱10k</text><text x="52" y="195" text-anchor="end">₱5k</text><text x="52" y="248" text-anchor="end">₱0</text><text x="770" y="36">80</text><text x="770" y="142">40</text><text x="770" y="248">0</text></g>
+                        <g class="chart-axis-labels chart-dates"><text x="82" y="276" text-anchor="middle">Oct 1</text><text x="302" y="276" text-anchor="middle">Oct 2</text><text x="522" y="276" text-anchor="middle">Oct 3</text><text x="742" y="276" text-anchor="middle">Oct 4</text></g>
+                        <path class="chart-area" d="M82 148 L302 119 L522 133 L742 85 L742 244 L82 244 Z"/>
+                        <polyline class="chart-line sales-line" points="82,148 302,119 522,133 742,85"/><polyline class="chart-line earnings-line" points="82,176 302,157 522,168 742,126"/><polyline class="chart-line transactions-line" points="82,199 302,185 522,194 742,166"/>
+                        <g class="chart-points"><circle cx="82" cy="148" r="4"><title>Oct 1 sales: ₱9,100</title></circle><circle cx="302" cy="119" r="4"><title>Oct 2 sales: ₱11,800</title></circle><circle cx="522" cy="133" r="4"><title>Oct 3 sales: ₱10,500</title></circle><circle cx="742" cy="85" r="4"><title>Oct 4 sales: ₱15,000</title></circle></g>
+                    </svg></div>
+                    <div class="chart-footnote"><span>Amounts shown in Philippine pesos</span><span>Transactions use the right axis</span></div>
+                </article>
+                <article class="panel category-panel">
+                    <div class="panel-heading"><div><h2>Sales by Category</h2><p>Revenue contribution</p></div></div>
+                    <div class="category-list">
+                        <div class="category-row"><div class="category-meta"><span>Beverages</span><strong>₱25,450 <small>28%</small></strong></div><div class="progress-track"><span style="width:100%"></span></div></div>
+                        <div class="category-row"><div class="category-meta"><span>Snacks</span><strong>₱18,200 <small>20%</small></strong></div><div class="progress-track"><span style="width:71.4%"></span></div></div>
+                        <div class="category-row"><div class="category-meta"><span>Personal Care</span><strong>₱12,800 <small>14%</small></strong></div><div class="progress-track"><span style="width:50.3%"></span></div></div>
+                        <div class="category-row"><div class="category-meta"><span>Canned Goods</span><strong>₱10,900 <small>12%</small></strong></div><div class="progress-track"><span style="width:42.8%"></span></div></div>
+                        <div class="category-row"><div class="category-meta"><span>Biscuits</span><strong>₱9,100 <small>10%</small></strong></div><div class="progress-track"><span style="width:35.8%"></span></div></div>
+                        <div class="category-row"><div class="category-meta"><span>Instant Noodles</span><strong>₱6,400 <small>7%</small></strong></div><div class="progress-track"><span style="width:25.1%"></span></div></div>
+                        <div class="category-row"><div class="category-meta"><span>Coffee</span><strong>₱5,450 <small>6%</small></strong></div><div class="progress-track"><span style="width:21.4%"></span></div></div>
+                        <div class="category-row"><div class="category-meta"><span>Household</span><strong>₱2,700 <small>3%</small></strong></div><div class="progress-track"><span style="width:10.6%"></span></div></div>
+                    </div>
+                </article>
+            </section>
+
+            <section class="panel inventory-panel" data-report-view="inventory" hidden>
+                <div class="panel-heading"><div><h2>Inventory Report</h2><p>Current stock levels and reorder status by category.</p></div><span class="result-count" id="inventoryCount">10 products</span></div>
+                <div class="table-scroll"><table class="products-table" id="inventoryTable"><thead><tr><th>Product</th><th>Category</th><th>Stock on hand</th><th>Low-stock limit</th><th>Status</th></tr></thead><tbody>
+                    <tr data-category="Beverages"><td><span class="product-cell"><i class="fa-solid fa-bottle-water product-icon beverage-icon"></i><strong>Coca-Cola Mismo</strong></span></td><td>Beverages</td><td>5 cases</td><td>10 cases</td><td><span class="status pending">Low stock</span></td></tr>
+                    <tr data-category="Snacks"><td><span class="product-cell"><i class="fa-solid fa-cookie-bite product-icon snack-icon"></i><strong>SkyFlakes Cracker</strong></span></td><td>Snacks</td><td>30 packs</td><td>15 packs</td><td><span class="status completed">In stock</span></td></tr>
+                    <tr data-category="Canned Goods"><td><span class="product-cell"><i class="fa-solid fa-fish product-icon canned-icon"></i><strong>Century Tuna</strong></span></td><td>Canned Goods</td><td>18 cans</td><td>12 cans</td><td><span class="status completed">In stock</span></td></tr>
+                    <tr data-category="Instant Noodles"><td><span class="product-cell"><i class="fa-solid fa-bowl-food product-icon noodle-icon"></i><strong>Lucky Me Pancit Canton</strong></span></td><td>Instant Noodles</td><td>8 packs</td><td>20 packs</td><td><span class="status pending">Low stock</span></td></tr>
+                    <tr data-category="Personal Care"><td><span class="product-cell"><i class="fa-solid fa-pump-soap product-icon care-icon"></i><strong>Safeguard Soap</strong></span></td><td>Personal Care</td><td>20 pcs</td><td>15 pcs</td><td><span class="status completed">In stock</span></td></tr>
+                    <tr data-category="Laundry"><td><span class="product-cell"><i class="fa-solid fa-shirt product-icon household-icon"></i><strong>Ariel Detergent</strong></span></td><td>Laundry</td><td>6 packs</td><td>12 packs</td><td><span class="status pending">Low stock</span></td></tr>
+                    <tr data-category="School Supplies"><td><span class="product-cell"><i class="fa-solid fa-pencil product-icon coffee-icon"></i><strong>HB Pencil</strong></span></td><td>School Supplies</td><td>48 pcs</td><td>20 pcs</td><td><span class="status completed">In stock</span></td></tr>
+                    <tr data-category="Condiments"><td><span class="product-cell"><i class="fa-solid fa-pepper-hot product-icon snack-icon"></i><strong>Silver Swan Soy Sauce</strong></span></td><td>Condiments</td><td>24 bottles</td><td>12 bottles</td><td><span class="status completed">In stock</span></td></tr>
+                    <tr data-category="Biscuits"><td><span class="product-cell"><i class="fa-solid fa-cookie-bite product-icon snack-icon"></i><strong>Fita Crackers</strong></span></td><td>Biscuits</td><td>16 packs</td><td>12 packs</td><td><span class="status completed">In stock</span></td></tr>
+                    <tr data-category="Household Items"><td><span class="product-cell"><i class="fa-solid fa-house product-icon household-icon"></i><strong>Dishwashing Liquid</strong></span></td><td>Household Items</td><td>9 bottles</td><td>12 bottles</td><td><span class="status pending">Low stock</span></td></tr>
+                </tbody></table><p class="empty-state" id="inventoryEmptyState" hidden>No inventory products match these filters.</p></div>
+            </section>
+
+            <section class="panel products-panel" data-report-view="best-selling" hidden>
+                <div class="panel-heading"><div><h2>Top Performing Products</h2><p>Best sellers by units sold this month.</p></div><a class="text-link" href="sales.html">View sales <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a></div>
+                <div class="table-scroll"><table class="products-table" id="bestSellingTable"><thead><tr><th>Product</th><th>Category</th><th>Units sold</th><th>Revenue</th><th>Performance</th></tr></thead><tbody>
+                    <tr data-category="Beverages"><td><span class="product-cell"><i class="fa-solid fa-bottle-water product-icon beverage-icon"></i><strong>Coca-Cola 1.5L</strong></span></td><td>Beverages</td><td>245</td><td>₱24,500.00</td><td class="positive"><i class="fa-solid fa-arrow-trend-up"></i> 18.2%</td></tr>
+                    <tr data-category="Biscuits"><td><span class="product-cell"><i class="fa-solid fa-cookie-bite product-icon snack-icon"></i><strong>SkyFlakes Cracker</strong></span></td><td>Biscuits</td><td>218</td><td>₱10,900.00</td><td class="positive"><i class="fa-solid fa-arrow-trend-up"></i> 12.6%</td></tr>
+                    <tr data-category="Canned Goods"><td><span class="product-cell"><i class="fa-solid fa-fish product-icon canned-icon"></i><strong>Century Tuna</strong></span></td><td>Canned Goods</td><td>186</td><td>₱13,020.00</td><td class="positive"><i class="fa-solid fa-arrow-trend-up"></i> 9.4%</td></tr>
+                    <tr data-category="Personal Care"><td><span class="product-cell"><i class="fa-solid fa-pump-soap product-icon care-icon"></i><strong>Safeguard Soap</strong></span></td><td>Personal Care</td><td>174</td><td>₱8,700.00</td><td class="positive"><i class="fa-solid fa-arrow-trend-up"></i> 7.8%</td></tr>
+                    <tr data-category="Laundry"><td><span class="product-cell"><i class="fa-solid fa-shirt product-icon household-icon"></i><strong>Surf Detergent</strong></span></td><td>Laundry</td><td>153</td><td>₱9,180.00</td><td class="negative"><i class="fa-solid fa-arrow-trend-down"></i> 2.1%</td></tr>
+                    <tr data-category="Snacks"><td><span class="product-cell"><i class="fa-solid fa-pepper-hot product-icon snack-icon"></i><strong>Piattos</strong></span></td><td>Snacks</td><td>142</td><td>₱7,100.00</td><td class="positive"><i class="fa-solid fa-arrow-trend-up"></i> 6.3%</td></tr>
+                    <tr data-category="Instant Noodles"><td><span class="product-cell"><i class="fa-solid fa-bowl-food product-icon noodle-icon"></i><strong>Lucky Me Pancit Canton</strong></span></td><td>Instant Noodles</td><td>131</td><td>₱6,550.00</td><td class="positive"><i class="fa-solid fa-arrow-trend-up"></i> 4.7%</td></tr>
+                    <tr data-category="Condiments"><td><span class="product-cell"><i class="fa-solid fa-pepper-hot product-icon snack-icon"></i><strong>Silver Swan Soy Sauce</strong></span></td><td>Condiments</td><td>119</td><td>₱5,950.00</td><td class="positive"><i class="fa-solid fa-arrow-trend-up"></i> 3.9%</td></tr>
+                    <tr data-category="School Supplies"><td><span class="product-cell"><i class="fa-solid fa-pencil product-icon coffee-icon"></i><strong>HB Pencil</strong></span></td><td>School Supplies</td><td>98</td><td>₱980.00</td><td class="positive"><i class="fa-solid fa-arrow-trend-up"></i> 3.2%</td></tr>
+                    <tr data-category="Household Items"><td><span class="product-cell"><i class="fa-solid fa-house product-icon household-icon"></i><strong>Dishwashing Liquid</strong></span></td><td>Household Items</td><td>86</td><td>₱2,150.00</td><td class="positive"><i class="fa-solid fa-arrow-trend-up"></i> 2.8%</td></tr>
+                </tbody></table><p class="empty-state" id="bestSellingEmptyState" hidden>No best-selling products match these filters.</p></div>
+            </section>
+
+            <section class="panel detail-panel" data-report-view="sales">
+                <div class="panel-heading"><div><h2>Detailed Sales Report</h2><p>Transaction-level sales activity.</p></div><span class="result-count" id="resultCount">8 transactions</span></div>
+                <div class="table-scroll"><table class="detail-table" id="salesTable"><thead><tr><th>Transaction ID</th><th>Date</th><th>Cashier</th><th>Products</th><th class="numeric">Items</th><th class="numeric">Total sales</th><th>Payment status</th></tr></thead><tbody>
+                    <tr data-date="2026-10-04" data-category="Beverages,Snacks"><td>#00125</td><td>Oct 4, 2026</td><td>Liza</td><td>Coca-Cola, Piattos</td><td class="numeric">5</td><td class="numeric">₱520.00</td><td><span class="status completed">Completed</span></td></tr>
+                    <tr data-date="2026-10-04" data-category="Canned Goods,Instant Noodles"><td>#00124</td><td>Oct 4, 2026</td><td>Mark</td><td>Century Tuna, Lucky Me</td><td class="numeric">4</td><td class="numeric">₱385.00</td><td><span class="status completed">Completed</span></td></tr>
+                    <tr data-date="2026-10-03" data-category="Personal Care,Laundry"><td>#00123</td><td>Oct 3, 2026</td><td>Anne</td><td>Safeguard, Surf</td><td class="numeric">3</td><td class="numeric">₱430.00</td><td><span class="status pending">Pending</span></td></tr>
+                    <tr data-date="2026-10-03" data-category="Beverages,Coffee"><td>#00122</td><td>Oct 3, 2026</td><td>Liza</td><td>Coca-Cola, Great Taste Coffee</td><td class="numeric">6</td><td class="numeric">₱610.00</td><td><span class="status completed">Completed</span></td></tr>
+                    <tr data-date="2026-10-02" data-category="Biscuits,Snacks"><td>#00121</td><td>Oct 2, 2026</td><td>Mark</td><td>SkyFlakes, Piattos</td><td class="numeric">8</td><td class="numeric">₱345.00</td><td><span class="status completed">Completed</span></td></tr>
+                    <tr data-date="2026-10-02" data-category="Instant Noodles,Beverages"><td>#00120</td><td>Oct 2, 2026</td><td>Anne</td><td>Lucky Me, Coca-Cola</td><td class="numeric">5</td><td class="numeric">₱295.00</td><td><span class="status cancelled">Cancelled</span></td></tr>
+                    <tr data-date="2026-10-01" data-category="Canned Goods,Laundry"><td>#00119</td><td>Oct 1, 2026</td><td>Liza</td><td>Century Tuna, Surf</td><td class="numeric">4</td><td class="numeric">₱470.00</td><td><span class="status completed">Completed</span></td></tr>
+                    <tr data-date="2026-10-01" data-category="Coffee,Personal Care"><td>#00118</td><td>Oct 1, 2026</td><td>Mark</td><td>Great Taste Coffee, Safeguard</td><td class="numeric">3</td><td class="numeric">₱255.00</td><td><span class="status completed">Completed</span></td></tr>
+                </tbody></table><p class="empty-state" id="emptyState" hidden>No transactions match these filters.</p></div>
+            </section>
+
+            <div class="report-actions" data-report-view="sales"><span id="salesReportPeriod">Sales report</span><div><button class="button button-outline" id="exportCsv" type="button"><i class="fa-solid fa-file-excel" aria-hidden="true"></i> Export CSV</button><button class="button button-outline" id="exportPdf" type="button"><i class="fa-solid fa-file-pdf" aria-hidden="true"></i> Export PDF</button><button class="button button-primary" id="printReport" type="button"><i class="fa-solid fa-print" aria-hidden="true"></i> Print report</button></div></div>
+        </section>
+
+
+    </main>
+
+
+</div>
+
+<script>
+    const reportForm = document.getElementById('reportFilters');
+    const reportRows = [...document.querySelectorAll('#salesTable tbody tr')];
+    const categorySelect = document.getElementById('categoryFilter');
+    const searchInput = document.getElementById('productSearch');
+    const resultCount = document.getElementById('resultCount');
+    const emptyState = document.getElementById('emptyState');
+    const reportType = document.getElementById('reportType');
+    const reportTabs = [...document.querySelectorAll('.report-tab')];
+    const reportViews = [...document.querySelectorAll('[data-report-view]')];
+    const inventoryRows = [...document.querySelectorAll('#inventoryTable tbody tr')];
+    const bestSellingRows = [...document.querySelectorAll('#bestSellingTable tbody tr')];
+    const inventoryCount = document.getElementById('inventoryCount');
+    const inventoryEmptyState = document.getElementById('inventoryEmptyState');
+    const bestSellingEmptyState = document.getElementById('bestSellingEmptyState');
+    const reportStatus = document.getElementById('reportStatus');
+
+    function matchesCategory(row, category) {
+        return !category || row.dataset.category.toLowerCase() === category;
+    }
+
+    function matchesSearch(row, search) {
+        return !search || row.textContent.toLowerCase().includes(search);
+    }
+
+    function updateReport() {
+        const startDate = document.getElementById('startDate').value;
+        const endDate = document.getElementById('endDate').value;
+        const category = categorySelect.value.toLowerCase();
+        const search = searchInput.value.trim().toLowerCase();
+        let visibleCount = 0;
+
+        reportRows.forEach((row) => {
+            const categories = row.dataset.category.toLowerCase().split(',');
+            const matchesDate = (!startDate || row.dataset.date >= startDate)
+                && (!endDate || row.dataset.date <= endDate);
+            const matchesRowCategory = !category || categories.includes(category);
+            const isVisible = matchesDate && matchesRowCategory && matchesSearch(row, search);
+
+            row.hidden = !isVisible;
+            if (isVisible) visibleCount += 1;
+        });
+
+        resultCount.textContent = `${visibleCount} transaction${visibleCount === 1 ? '' : 's'}`;
+        emptyState.hidden = visibleCount > 0;
+
+        let visibleInventoryCount = 0;
+        inventoryRows.forEach((row) => {
+            const isVisible = matchesCategory(row, category) && matchesSearch(row, search);
+            row.hidden = !isVisible;
+            if (isVisible) visibleInventoryCount += 1;
+        });
+        inventoryCount.textContent = `${visibleInventoryCount} product${visibleInventoryCount === 1 ? '' : 's'}`;
+        inventoryEmptyState.hidden = visibleInventoryCount > 0;
+
+        let visibleBestSellingCount = 0;
+        bestSellingRows.forEach((row) => {
+            const isVisible = matchesCategory(row, category) && matchesSearch(row, search);
+            row.hidden = !isVisible;
+            if (isVisible) visibleBestSellingCount += 1;
+        });
+        bestSellingEmptyState.hidden = visibleBestSellingCount > 0;
+    }
+
+    function showReport(report) {
+        reportType.value = report;
+        reportTabs.forEach((tab) => {
+            const isActive = tab.dataset.report === report;
+            tab.classList.toggle('active', isActive);
+            tab.setAttribute('aria-pressed', String(isActive));
+            if (isActive) {
+                tab.setAttribute('aria-current', 'page');
+            } else {
+                tab.removeAttribute('aria-current');
+            }
+        });
+
+        reportViews.forEach((view) => {
+            view.hidden = view.dataset.reportView !== report;
+        });
+        document.querySelectorAll('[data-sales-filter]').forEach((field) => {
+            field.hidden = report !== 'sales';
+        });
+        reportForm.querySelector('.filter-search label').textContent =
+            report === 'sales' ? 'Search' : 'Search products';
+        searchInput.placeholder = report === 'sales'
+            ? 'Product, cashier or ID'
+            : 'Search product';
+        updateReport();
+    }
+
+    reportForm.addEventListener('submit', (event) => {
+        event.preventDefault();
+        const startDate = document.getElementById('startDate');
+        const endDate = document.getElementById('endDate');
+        startDate.setCustomValidity('');
+        endDate.setCustomValidity('');
+
+        if (reportType.value === 'sales' && startDate.value && endDate.value && startDate.value > endDate.value) {
+            endDate.setCustomValidity('End date must be the same as or later than the start date.');
+            endDate.reportValidity();
+            return;
+        }
+
+        const selectedReport = reportType.value;
+        showReport(selectedReport);
+        updateReport();
+
+        const reportNames = {
+            sales: 'Sales Report',
+            inventory: 'Inventory Report',
+            'best-selling': 'Best-Selling Product Report'
+        };
+        const matchingRows = selectedReport === 'sales'
+            ? reportRows.filter((row) => !row.hidden).length
+            : selectedReport === 'inventory'
+                ? inventoryRows.filter((row) => !row.hidden).length
+                : bestSellingRows.filter((row) => !row.hidden).length;
+        const rowLabel = selectedReport === 'sales' ? 'transactions' : 'products';
+        reportStatus.textContent = `${reportNames[selectedReport]} generated: ${matchingRows} ${rowLabel} match your filters.`;
+        reportStatus.hidden = false;
+
+        const output = document.querySelector(`[data-report-view="${selectedReport}"]`);
+        if (output) {
+            output.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+    });
+
+    reportTabs.forEach((tab) => {
+        tab.addEventListener('click', () => showReport(tab.dataset.report));
+    });
+    reportType.addEventListener('change', () => showReport(reportType.value));
+    categorySelect.addEventListener('change', updateReport);
+    searchInput.addEventListener('input', updateReport);
+
+    document.getElementById('exportCsv').addEventListener('click', () => {
+        const header = [...document.querySelectorAll('#salesTable thead th')]
+            .map((cell) => cell.textContent.trim());
+        const rows = reportRows
+            .filter((row) => !row.hidden)
+            .map((row) => [...row.cells].map((cell) => cell.textContent.trim()));
+        const csv = [header, ...rows]
+            .map((row) => row.map((value) => `"${value.replaceAll('"', '""')}"`).join(','))
+            .join('\r\n');
+        const downloadUrl = URL.createObjectURL(new Blob(['\ufeff', csv], { type: 'text/csv;charset=utf-8' }));
+        const downloadLink = document.createElement('a');
+        downloadLink.href = downloadUrl;
+        downloadLink.download = 'sinday-store-sales-report.csv';
+        downloadLink.click();
+        URL.revokeObjectURL(downloadUrl);
+    });
+
+    showReport('sales');
+    updateReport();
+</script>
+
+<script src="../js/store-data.js"></script>
+<script src="../js/reports.js"></script>
+<script src="../js/auth.js"></script>
+</body>
+</html>
+
